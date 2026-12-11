@@ -1,0 +1,53 @@
+<header class="site-header">
+  <div class="site-nav__container">
+    <a class="site-nav__brand" href="{{ '/' | relative_url }}" aria-label="Zaike Zen">
+      <img src="{{ '/Imagen-zaike-zen.jpg' | relative_url }}" alt="Zaike Zen - Zen laico">
+    </a>
+
+    <nav class="site-nav__desktop" aria-label="Navegación principal">
+      {% for section in site.data.navigation.sections %}
+        {% if section.href %}
+          <a class="site-nav__top-link{% if page.nav_current == section.file %} is-current{% endif %}"
+             href="{{ section.href | relative_url }}"{% if section.file and page.nav_current == section.file %} aria-current="page"{% endif %}>{{ section.label }}</a>
+        {% else %}
+          <details class="site-nav__dropdown">
+            <summary{% if page.nav_section == section.id %} class="is-current"{% endif %}>{{ section.label }}</summary>
+            <ul>
+              {% for item in section.items %}
+                <li>
+                  {% if item.href %}
+                    <a href="{{ item.href | relative_url }}"{% if item.file and page.nav_current == item.file %} class="is-current" aria-current="page"{% endif %}>{{ item.label }}</a>
+                  {% else %}
+                    <span class="site-nav__pending">{{ item.label }}</span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-nav-mobile-panel">Menú</button>
+    <nav class="site-nav__mobile" id="site-nav-mobile-panel" aria-label="Navegación móvil">
+      {% for section in site.data.navigation.sections %}
+        <div class="site-nav__mobile-group">
+          {% if section.href %}
+            <a class="site-nav__mobile-link{% if page.nav_current == section.file %} is-current{% endif %}"
+               href="{{ section.href | relative_url }}"{% if section.file and page.nav_current == section.file %} aria-current="page"{% endif %}>{{ section.label }}</a>
+          {% else %}
+            <p{% if page.nav_section == section.id %} class="is-current"{% endif %}>{{ section.label }}</p>
+            {% for item in section.items %}
+              {% if item.href %}
+                <a class="site-nav__mobile-link{% if item.file and page.nav_current == item.file %} is-current{% endif %}"
+                   href="{{ item.href | relative_url }}"{% if item.file and page.nav_current == item.file %} aria-current="page"{% endif %}>{{ item.label }}</a>
+              {% else %}
+                <span class="site-nav__pending">{{ item.label }}</span>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
