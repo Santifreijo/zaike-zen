@@ -30,6 +30,8 @@ nav_current: hogenchaku.html
     .hogenchaku-expand-control {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       margin-top: 0.25rem;
       padding-bottom: 0.5rem;
     }
@@ -56,6 +58,11 @@ nav_current: hogenchaku.html
       border-color: rgba(95, 120, 101, 0.34);
       box-shadow: 0 12px 24px rgba(38, 49, 44, 0.08);
       outline: none;
+    }
+
+    [data-hogenchaku-pause]:focus-visible {
+      outline: 3px solid #5f7865;
+      outline-offset: 3px;
     }
 
     .hogenchaku-cartel {
@@ -159,6 +166,10 @@ nav_current: hogenchaku.html
       pointer-events: none;
       overflow: hidden;
       border-radius: 24px;
+    }
+
+    .hogenchaku-animation-paused .hogenchaku-overlay * {
+      animation-play-state: paused;
     }
 
     .image-echo {
@@ -325,13 +336,14 @@ nav_current: hogenchaku.html
       </div>
     </div>
     <div class="hogenchaku-expand-control">
-      <button type="button" class="hogenchaku-expand-button" data-open-modal>Ampliar cartel</button>
+      <button type="button" class="hogenchaku-expand-button" data-modal-open="hogenchaku-modal">Ampliar cartel</button>
+      <button type="button" class="hogenchaku-expand-button" data-hogenchaku-pause aria-label="Pausar animación de Hogenchaku" hidden>Pausar animación</button>
     </div>
   </section>
 
   <div class="hogenchaku-modal-backdrop" id="hogenchaku-modal" aria-hidden="true">
     <div class="hogenchaku-modal-panel" role="dialog" aria-modal="true" aria-labelledby="hogenchaku-modal-title" tabindex="-1">
-      <button type="button" class="hogenchaku-modal-close" aria-label="Cerrar cartel ampliado" data-close-modal>&times;</button>
+      <button type="button" class="hogenchaku-modal-close" aria-label="Cerrar cartel ampliado" data-modal-close>&times;</button>
       <div class="hogenchaku-modal-content">
         <h2 id="hogenchaku-modal-title" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Cartel ampliado de Hogenchaku</h2>
         <div class="hogenchaku-cartel-wrapper" aria-label="Cartel ampliado de Hogenchaku">
@@ -350,6 +362,9 @@ nav_current: hogenchaku.html
 
             <span class="global-halo"></span>
           </div>
+        </div>
+        <div class="hogenchaku-expand-control">
+          <button type="button" class="hogenchaku-expand-button" data-hogenchaku-pause aria-label="Pausar animación de Hogenchaku" hidden>Pausar animación</button>
         </div>
       </div>
     </div>
@@ -376,59 +391,21 @@ nav_current: hogenchaku.html
 </footer>
 
 <script>
-  const modalBackdrop = document.getElementById('hogenchaku-modal');
-  const modalPanel = modalBackdrop ? modalBackdrop.querySelector('.hogenchaku-modal-panel') : null;
-  const modalCloseButton = modalBackdrop ? modalBackdrop.querySelector('[data-close-modal]') : null;
-  const modalOpenButton = document.querySelector('[data-open-modal]');
-  const previousFocusable = document.querySelector('body');
-  let previousFocus = null;
-
-  const setModalState = (isOpen) => {
-    if (!modalBackdrop || !modalPanel || !modalCloseButton) return;
-
-    modalBackdrop.classList.toggle('is-open', isOpen);
-    modalBackdrop.setAttribute('aria-hidden', String(!isOpen));
-    document.body.classList.toggle('modal-open', isOpen);
-
-    const inertTargets = Array.from(document.body.children).filter((child) => child !== modalBackdrop);
-    inertTargets.forEach((element) => {
-      if (isOpen) {
-        element.setAttribute('inert', 'true');
-      } else {
-        element.removeAttribute('inert');
-      }
-    });
-
-    if (isOpen) {
-      previousFocus = document.activeElement;
-      modalCloseButton.focus();
-      modalPanel.scrollTop = 0;
-    } else if (previousFocus) {
-      previousFocus.focus();
-      previousFocus = null;
-    }
-  };
-
-  const closeModal = () => setModalState(false);
-
-  if (modalOpenButton && modalBackdrop && modalPanel && modalCloseButton) {
-    modalOpenButton.addEventListener('click', () => setModalState(true));
-    modalCloseButton.addEventListener('click', closeModal);
-
-    modalBackdrop.addEventListener('click', (event) => {
-      if (event.target === modalBackdrop) {
-        closeModal();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (modalBackdrop.classList.contains('is-open') && event.key === 'Escape') {
-        closeModal();
-      }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const pauseButtons = document.querySelectorAll('[data-hogenchaku-pause]');
+    pauseButtons.forEach((button) => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const paused = document.body.classList.toggle('hogenchaku-animation-paused');
+        pauseButtons.forEach((control) => {
+          control.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+          control.setAttribute('aria-label', `${control.textContent} de Hogenchaku`);
+        });
+      });
     });
   }
 </script>
-
+<script src="{{ '/assets/js/practice-modal.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
 </body>
 </html>

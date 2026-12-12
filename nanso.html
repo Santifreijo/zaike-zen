@@ -30,6 +30,8 @@ nav_current: nanso.html
     .nanso-expand-control {
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       margin-top: 0.25rem;
       padding-bottom: 0.5rem;
     }
@@ -58,6 +60,11 @@ nav_current: nanso.html
       outline: none;
     }
 
+    [data-nanso-pause]:focus-visible {
+      outline: 3px solid #5f7865;
+      outline-offset: 3px;
+    }
+
     .nanso-cartel-stage {
       position: relative;
       width: min(100%, 800px);
@@ -65,16 +72,6 @@ nav_current: nanso.html
       overflow: hidden;
       border-radius: 24px;
       background: #fff;
-    }
-
-    .nanso-cartel {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-width: 800px;
-      margin: 0 auto;
-      border-radius: 24px;
-      box-shadow: 0 18px 50px rgba(38, 49, 44, 0.08);
     }
 
     .nanso-base-frame {
@@ -197,10 +194,6 @@ nav_current: nanso.html
       padding: 0;
     }
 
-    .nanso-modal-content .nanso-cartel {
-      max-width: none;
-    }
-
     @media (prefers-reduced-motion: reduce) {
     }
   </style>
@@ -231,8 +224,8 @@ nav_current: nanso.html
 
   <section class="section nanso-section" aria-labelledby="recorrido-titulo">
     <h2 id="recorrido-titulo">Atención amorosa en el cuerpo</h2>
-    <div class="nanso-cartel-wrapper" aria-label="Cartel de Nanso">
-      <div class="nanso-cartel-stage" data-nanso-cycle>
+    <div class="nanso-cartel-wrapper" role="img" aria-label="Secuencia de Nanso: visualización de luz que recorre progresivamente el cuerpo desde la cabeza hasta los pies.">
+      <div class="nanso-cartel-stage" data-nanso-cycle aria-hidden="true">
         <img class="nanso-base-frame" src="cartel-nanso-base.png" alt="Cartel base de Nanso." onerror="this.style.display='none';">
         <img class="nanso-frame is-visible is-base" src="cartel-nanso1.png" alt="Estado 1 del cartel de Nanso." onerror="this.style.display='none';">
         <img class="nanso-frame" src="cartel-nanso2.png" alt="Estado 2 del cartel de Nanso." onerror="this.style.display='none';">
@@ -245,17 +238,18 @@ nav_current: nanso.html
       </div>
     </div>
     <div class="nanso-expand-control">
-      <button type="button" class="nanso-expand-button" data-open-modal>Ampliar cartel</button>
+      <button type="button" class="nanso-expand-button" data-modal-open="nanso-modal">Ampliar cartel</button>
+      <button type="button" class="nanso-expand-button" data-nanso-pause aria-label="Pausar animación de Nanso" hidden>Pausar animación</button>
     </div>
   </section>
 
   <div class="nanso-modal-backdrop" id="nanso-modal" aria-hidden="true">
     <div class="nanso-modal-panel" role="dialog" aria-modal="true" aria-labelledby="nanso-modal-title" tabindex="-1">
-      <button type="button" class="nanso-modal-close" aria-label="Cerrar cartel ampliado" data-close-modal>&times;</button>
+      <button type="button" class="nanso-modal-close" aria-label="Cerrar cartel ampliado" data-modal-close>&times;</button>
       <div class="nanso-modal-content">
         <h2 id="nanso-modal-title" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Cartel ampliado de Nanso</h2>
-        <div class="nanso-cartel-wrapper" aria-label="Cartel ampliado de Nanso">
-          <div class="nanso-cartel-stage" data-nanso-cycle>
+        <div class="nanso-cartel-wrapper" role="img" aria-label="Secuencia ampliada de Nanso: visualización de luz que recorre progresivamente el cuerpo desde la cabeza hasta los pies.">
+          <div class="nanso-cartel-stage" data-nanso-cycle aria-hidden="true">
             <img class="nanso-base-frame" src="cartel-nanso-base.png" alt="Cartel base de Nanso." onerror="this.style.display='none';">
             <img class="nanso-frame is-visible is-base" src="cartel-nanso1.png" alt="Estado 1 del cartel de Nanso." onerror="this.style.display='none';">
             <img class="nanso-frame" src="cartel-nanso2.png" alt="Estado 2 del cartel de Nanso." onerror="this.style.display='none';">
@@ -266,6 +260,9 @@ nav_current: nanso.html
             <img class="nanso-frame" src="cartel-nanso7.png" alt="Estado 7 del cartel de Nanso." onerror="this.style.display='none';">
             <img class="nanso-frame" src="cartel-nanso8.png" alt="Estado 8 del cartel de Nanso." onerror="this.style.display='none';">
           </div>
+        </div>
+        <div class="nanso-expand-control">
+          <button type="button" class="nanso-expand-button" data-nanso-pause aria-label="Pausar animación de Nanso" hidden>Pausar animación</button>
         </div>
       </div>
     </div>
@@ -293,6 +290,14 @@ nav_current: nanso.html
 
 <script>
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stages = document.querySelectorAll('[data-nanso-cycle]');
+  const practiceStage = stages[0];
+  const expandedStage = stages[1];
+  const modalBackdrop = document.getElementById('nanso-modal');
+  const openButton = document.querySelector('[data-modal-open="nanso-modal"]');
+  const closeButton = modalBackdrop ? modalBackdrop.querySelector('[data-modal-close]') : null;
+  const pauseButtons = document.querySelectorAll('[data-nanso-pause]');
+  let sequencePaused = false;
 
   const setVisibleFrame = (stage, index) => {
     const frames = stage.querySelectorAll('.nanso-frame');
@@ -301,7 +306,7 @@ nav_current: nanso.html
     });
   };
 
-  const crossfadeFrames = (stage, fromIndex, toIndex, duration) => {
+  const crossfadeFrames = (stage, fromIndex, toIndex) => {
     if (fromIndex === toIndex) {
       setVisibleFrame(stage, toIndex);
       return;
@@ -315,10 +320,69 @@ nav_current: nanso.html
 
     fromFrame.classList.add('is-visible');
     toFrame.classList.add('is-visible');
+  };
 
-    window.setTimeout(() => {
-      fromFrame.classList.remove('is-visible');
-    }, duration);
+  const syncExpandedStage = () => {
+    if (sequencePaused) {
+      freezeExpandedStage();
+      return;
+    }
+
+    const practiceFrames = practiceStage.querySelectorAll('.nanso-frame');
+    const expandedFrames = expandedStage.querySelectorAll('.nanso-frame');
+
+    expandedFrames.forEach((frame, index) => {
+      const sourceFrame = practiceFrames[index];
+      if (!sourceFrame) return;
+
+      const transition = sourceFrame.getAnimations().find((animation) =>
+        animation.transitionProperty === 'opacity' && animation.playState === 'running'
+      );
+      const targetOpacity = sourceFrame.classList.contains('is-visible') ? '1' : '0';
+
+      frame.getAnimations().forEach((animation) => animation.cancel());
+      frame.style.transition = 'none';
+      frame.style.opacity = targetOpacity;
+      frame.classList.toggle('is-visible', sourceFrame.classList.contains('is-visible'));
+      frame.classList.toggle('is-base', sourceFrame.classList.contains('is-base'));
+      void frame.offsetWidth;
+
+      if (transition && typeof transition.currentTime === 'number') {
+        const mirror = frame.animate(transition.effect.getKeyframes(), {
+          ...transition.effect.getTiming(),
+          fill: 'both'
+        });
+        if (transition.startTime !== null) {
+          mirror.startTime = transition.startTime;
+        } else {
+          mirror.currentTime = transition.currentTime;
+        }
+        mirror.onfinish = () => {
+          frame.style.removeProperty('opacity');
+          frame.style.removeProperty('transition');
+          mirror.cancel();
+        };
+      } else {
+        frame.style.removeProperty('opacity');
+        frame.style.removeProperty('transition');
+      }
+    });
+  };
+
+  const freezeExpandedStage = () => {
+    const practiceFrames = practiceStage.querySelectorAll('.nanso-frame');
+    const expandedFrames = expandedStage.querySelectorAll('.nanso-frame');
+
+    expandedFrames.forEach((frame, index) => {
+      const sourceFrame = practiceFrames[index];
+      if (!sourceFrame) return;
+
+      frame.getAnimations().forEach((animation) => animation.cancel());
+      frame.style.transition = 'none';
+      frame.style.opacity = window.getComputedStyle(sourceFrame).opacity;
+      frame.classList.toggle('is-visible', sourceFrame.classList.contains('is-visible'));
+      frame.classList.toggle('is-base', sourceFrame.classList.contains('is-base'));
+    });
   };
 
   const startNansoSequence = (stage) => {
@@ -352,78 +416,82 @@ nav_current: nanso.html
     ];
 
     let stepIndex = 0;
+    let timer;
+    let deadline;
+    let remaining;
+
+    const scheduleTick = (delay) => {
+      deadline = performance.now() + delay;
+      timer = window.setTimeout(tick, delay);
+    };
 
     const tick = () => {
       const step = steps[stepIndex % steps.length];
+      const activeStages = modalBackdrop.classList.contains('is-open')
+        ? [practiceStage, expandedStage]
+        : [practiceStage];
 
       if (step.type === 'hold') {
-        setVisibleFrame(stage, step.index);
+        activeStages.forEach((activeStage) => setVisibleFrame(activeStage, step.index));
       } else {
-        crossfadeFrames(stage, step.from, step.to, step.duration);
+        activeStages.forEach((activeStage) => crossfadeFrames(activeStage, step.from, step.to));
       }
 
       stepIndex += 1;
-      window.setTimeout(tick, step.duration);
+      scheduleTick(step.duration);
     };
+
+    pauseButtons.forEach((button) => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        sequencePaused = !sequencePaused;
+        if (sequencePaused) {
+          window.clearTimeout(timer);
+          remaining = Math.max(0, deadline - performance.now());
+          stages.forEach((item) => item.getAnimations({ subtree: true }).forEach((animation) => animation.pause()));
+        } else {
+          practiceStage.getAnimations({ subtree: true }).forEach((animation) => animation.play());
+          if (modalBackdrop.classList.contains('is-open')) syncExpandedStage();
+          scheduleTick(remaining);
+        }
+        pauseButtons.forEach((control) => {
+          control.textContent = sequencePaused ? 'Reanudar animación' : 'Pausar animación';
+          control.setAttribute('aria-label', `${control.textContent} de Nanso`);
+        });
+      });
+    });
 
     tick();
   };
 
-  document.querySelectorAll('[data-nanso-cycle]').forEach(startNansoSequence);
-
-  const modalBackdrop = document.getElementById('nanso-modal');
-  const modalPanel = modalBackdrop ? modalBackdrop.querySelector('.nanso-modal-panel') : null;
-  const modalCloseButton = modalBackdrop ? modalBackdrop.querySelector('[data-close-modal]') : null;
-  const modalOpenButton = document.querySelector('[data-open-modal]');
-  let previousFocus = null;
-
-  const setModalState = (isOpen) => {
-    if (!modalBackdrop || !modalPanel || !modalCloseButton) return;
-
-    modalBackdrop.classList.toggle('is-open', isOpen);
-    modalBackdrop.setAttribute('aria-hidden', String(!isOpen));
-    document.body.classList.toggle('modal-open', isOpen);
-
-    const inertTargets = Array.from(document.body.children).filter((child) => child !== modalBackdrop);
-    inertTargets.forEach((element) => {
-      if (isOpen) {
-        element.setAttribute('inert', 'true');
-      } else {
-        element.removeAttribute('inert');
-      }
+  if (!practiceStage || !expandedStage || !modalBackdrop || !openButton || !closeButton) {
+    console.error('No se pudo inicializar la secuencia de Nanso.');
+  } else {
+    expandedStage.querySelectorAll('.nanso-frame').forEach((frame) => {
+      frame.addEventListener('transitionend', (event) => {
+        if (event.target !== frame || event.propertyName !== 'opacity') return;
+        frame.style.removeProperty('transition');
+        frame.style.removeProperty('opacity');
+      });
     });
 
-    if (isOpen) {
-      previousFocus = document.activeElement;
-      modalCloseButton.focus();
-      modalPanel.scrollTop = 0;
-      document.querySelectorAll('[data-nanso-cycle]').forEach(startNansoSequence);
-    } else if (previousFocus) {
-      previousFocus.focus();
-      previousFocus = null;
-    }
-  };
-
-  const closeModal = () => setModalState(false);
-
-  if (modalOpenButton && modalBackdrop && modalPanel && modalCloseButton) {
-    modalOpenButton.addEventListener('click', () => setModalState(true));
-    modalCloseButton.addEventListener('click', closeModal);
-
+    openButton.addEventListener('click', syncExpandedStage);
+    closeButton.addEventListener('click', freezeExpandedStage);
     modalBackdrop.addEventListener('click', (event) => {
-      if (event.target === modalBackdrop) {
-        closeModal();
-      }
+      if (event.target === modalBackdrop) freezeExpandedStage();
     });
-
     document.addEventListener('keydown', (event) => {
       if (modalBackdrop.classList.contains('is-open') && event.key === 'Escape') {
-        closeModal();
+        freezeExpandedStage();
       }
     });
-  }
-</script>
 
+    expandedStage.dataset.sequenceStarted = 'true';
+    startNansoSequence(practiceStage);
+  }
+
+</script>
+<script src="{{ '/assets/js/practice-modal.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
 </body>
 </html>

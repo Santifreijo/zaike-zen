@@ -102,6 +102,8 @@ nav_current: index.html
     .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: linear-gradient(180deg, #8ba78f, #6f8a74); color: white; }
     .btn-secondary { background: rgba(255,255,255,0.6); border-color: var(--line); color: var(--text); }
+    [data-tanden-pause][hidden] { display: none; }
+    [data-tanden-pause]:focus-visible { outline: 3px solid #5f7865; outline-offset: 3px; }
 
     .hero-card, .card, .about-box, .step, .text-card {
       background: var(--surface);
@@ -616,11 +618,13 @@ También se puede reconocer la influencia de la línea Zen Rinzai a través del 
 
           <div class="tanden-breath" aria-label="Animación de respiración tanden">
             <div class="tanden-breath-orb" aria-hidden="true"></div>
-            <div class="tanden-breath-label" aria-live="polite">Inhalar</div>
+            <div class="tanden-breath-label">Inhalar</div>
           </div>
           <div class="tanden-dig-arrow" aria-hidden="true"></div>
         </div>
-        
+
+        <button type="button" class="btn btn-secondary" data-tanden-pause aria-label="Pausar animación de respiración tanden" hidden>Pausar animación</button>
+
         <div class="audio-player-wrapper">
           <h3>Guía de respiración guiada</h3>
           <audio controls class="tanden-audio" aria-label="Guía de respiración tanden">
@@ -776,11 +780,13 @@ También se puede reconocer la influencia de la línea Zen Rinzai a través del 
       running = false;
     });
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tandenBreath = document.querySelector('.tanden-breath');
     const tandenLabel = document.querySelector('.tanden-breath-label');
     const tandenPoster = document.querySelector('.tanden-poster');
+    const tandenPause = document.querySelector('[data-tanden-pause]');
 
-    if (tandenBreath && tandenLabel && tandenPoster) {
+    if (tandenBreath && tandenLabel && tandenPoster && tandenPause && !prefersReducedMotion) {
       const tandenSteps = [
         { className: 'is-inhale', label: 'Inhalar', time: 4000 },
         { className: 'is-pause', label: 'Pausa', time: 2000 },
@@ -788,6 +794,15 @@ También se puede reconocer la influencia de la línea Zen Rinzai a través del 
         { className: 'is-dig', label: 'Excavar', time: 2000 }
       ];
       let tandenStep = 0;
+      let tandenTimer;
+      let tandenDeadline;
+      let tandenRemaining;
+      let tandenPaused = false;
+
+      const scheduleTandenBreath = (delay) => {
+        tandenDeadline = performance.now() + delay;
+        tandenTimer = window.setTimeout(updateTandenBreath, delay);
+      };
 
       const updateTandenBreath = () => {
         const step = tandenSteps[tandenStep];
@@ -797,15 +812,32 @@ También se puede reconocer la influencia de la línea Zen Rinzai a través del 
         tandenPoster.classList.add(step.className);
         tandenLabel.textContent = step.label;
         tandenStep = (tandenStep + 1) % tandenSteps.length;
-        window.setTimeout(updateTandenBreath, step.time);
+        scheduleTandenBreath(step.time);
       };
+
+      tandenPause.hidden = false;
+      tandenPause.addEventListener('click', () => {
+        tandenPaused = !tandenPaused;
+        const animations = [
+          ...tandenBreath.querySelector('.tanden-breath-orb').getAnimations(),
+          ...tandenPoster.querySelector('.tanden-dig-arrow').getAnimations()
+        ];
+        if (tandenPaused) {
+          window.clearTimeout(tandenTimer);
+          tandenRemaining = Math.max(0, tandenDeadline - performance.now());
+          animations.forEach(animation => animation.pause());
+        } else {
+          animations.forEach(animation => animation.play());
+          scheduleTandenBreath(tandenRemaining);
+        }
+        tandenPause.textContent = tandenPaused ? 'Reanudar animación' : 'Pausar animación';
+        tandenPause.setAttribute('aria-label', `${tandenPause.textContent} de respiración tanden`);
+      });
 
       updateTandenBreath();
     }
 
     const revealItems = document.querySelectorAll('.reveal-on-scroll');
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     if (prefersReducedMotion) {
       revealItems.forEach(item => item.classList.add('is-visible'));
     } else if ('IntersectionObserver' in window) {
