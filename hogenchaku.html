@@ -18,73 +18,8 @@ nav_current: hogenchaku.html
   <link rel="stylesheet" href="style.css">
 
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
   <style>
-    .container { width: min(92%, 1120px); margin: 0 auto; }
-
-    .hero {
-      padding: 3.5rem 0 2.5rem;
-      text-align: center;
-    }
-
-    .hero-content {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .hero h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(2.3rem, 5vw, 4rem);
-      line-height: 1.1;
-      color: #26312c;
-      letter-spacing: -0.04em;
-    }
-
-    .hero p {
-      margin: 0;
-      color: #5f7865;
-      font-size: clamp(1rem, 2.3vw, 1.25rem);
-      line-height: 1.6;
-    }
-
-    .section {
-      width: min(92%, 1120px);
-      margin: 0 auto;
-      padding: 1.6rem 0 2.5rem;
-    }
-
-    .practice-block {
-      max-width: 920px;
-      margin: 0 auto;
-    }
-
-    .practice-block h2,
-    .hogenchaku-section h2 {
-      margin: 0 0 1.2rem;
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      line-height: 1.2;
-      color: #26312c;
-    }
-
-    .practice-text {
-      padding: 1.6rem 1.8rem;
-      background: rgba(255, 253, 248, 0.82);
-      border: 1px solid rgba(126, 154, 132, 0.22);
-      border-radius: 18px;
-      box-shadow: 0 10px 24px rgba(38, 49, 44, 0.05);
-    }
-
-    .practice-text p {
-      margin: 0 0 1rem;
-      color: #2f3a34;
-      line-height: 1.9;
-      font-size: 1.04rem;
-      text-align: left;
-    }
-
-    .practice-text p:last-child {
-      margin-bottom: 0;
-    }
-
     .hogenchaku-cartel-wrapper {
       position: relative;
       width: min(100%, 800px);
@@ -218,10 +153,6 @@ nav_current: hogenchaku.html
       max-width: none;
     }
 
-    body.modal-open {
-      overflow: hidden;
-    }
-
     .hogenchaku-overlay {
       position: absolute;
       inset: 0;
@@ -279,60 +210,6 @@ nav_current: hogenchaku.html
       animation-delay: 16s;
     }
 
-    .audio-block {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .audio-block p {
-      margin: 0 0 1rem;
-      color: #607068;
-      font-size: 1.05rem;
-      line-height: 1.7;
-    }
-
-    audio {
-      width: min(100%, 560px);
-      display: block;
-      margin: 0 auto;
-      border-radius: 16px;
-    }
-
-    .cta-section {
-      display: flex;
-      justify-content: center;
-      padding-top: 1rem;
-      padding-bottom: 3rem;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.9rem 1.5rem;
-      border-radius: 999px;
-      background: #dfe9df;
-      color: #26312c;
-      text-decoration: none;
-      font-weight: 700;
-      border: 1px solid rgba(126, 154, 132, 0.24);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 10px 24px rgba(38, 49, 44, 0.06);
-    }
-
-    .button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(38, 49, 44, 0.1);
-    }
-
-    footer {
-      padding: 1.5rem 0 2rem;
-      text-align: center;
-      color: #607068;
-      border-top: 1px solid rgba(126,154,132,0.12);
-    }
-
     @keyframes tandenPulse {
       0% {
         opacity: 0;
@@ -388,20 +265,7 @@ nav_current: hogenchaku.html
       }
     }
 
-    @media (max-width: 900px) {
-      .practice-text {
-        padding: 1.25rem 1.2rem;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.001ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
-      }
-
       .hogenchaku-overlay {
         opacity: 0.7;
       }

@@ -18,6 +18,7 @@ nav_current: index.html
           async src="//gc.zgo.at/count.js"></script>
 
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}">
   <style>
     :root {
       --bg: #f3f0e8;
@@ -44,6 +45,13 @@ nav_current: index.html
         radial-gradient(circle at bottom right, rgba(220, 232, 220, 0.7), transparent 28%),
         linear-gradient(180deg, #f7f4ed 0%, #eef3ea 50%, #f7f4ed 100%);
       min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    p {
+      margin: 0;
+      color: inherit;
+      font-size: inherit;
     }
 
     img { max-width: 100%; display: block; }
@@ -302,7 +310,7 @@ nav_current: index.html
     .about-box { padding: 2.2rem; overflow: hidden; }
 
     .quote {
-      margin-top: 1.25rem;
+      margin: 1.25rem 0 0;
       padding: 1rem 1.2rem;
       border-left: 4px solid var(--accent);
       background: rgba(255,255,255,0.58);

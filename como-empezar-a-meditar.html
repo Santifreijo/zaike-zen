@@ -15,6 +15,7 @@ nav_current: como-empezar-a-meditar.html
 
   <link rel="canonical" href="https://zaikezen.es/como-empezar-a-meditar.html" />
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}">
 
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -32,64 +33,16 @@ nav_current: como-empezar-a-meditar.html
       --max: 960px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
-    body {
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      line-height: 1.75;
-      background:
-        radial-gradient(circle at top left, rgba(232, 239, 231, 0.9), transparent 30%),
-        radial-gradient(circle at bottom right, rgba(220, 232, 220, 0.7), transparent 28%),
-        linear-gradient(180deg, #f7f4ed 0%, #eef3ea 50%, #f7f4ed 100%);
-      min-height: 100vh;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-
-    .container { width: min(92%, var(--max)); margin: 0 auto; }
-
-    .hero { padding: 5rem 0 3rem; }
-
     .eyebrow {
-      display: inline-block;
-      padding: 0.45rem 0.9rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 0.88rem;
-      color: var(--accent-dark);
-      background: rgba(255,255,255,0.55);
-      margin-bottom: 1.1rem;
       box-shadow: 0 10px 24px rgba(38, 49, 44, 0.05);
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 4.2vw, 4.6rem);
-      line-height: 1.08;
-      margin-bottom: 1.2rem;
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      max-width: 13ch;
     }
 
     .hero p {
       font-size: 1.12rem;
       color: var(--muted);
       max-width: 70ch;
-    }
-
-    .article-card {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.45);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      padding: clamp(1.5rem, 4vw, 3rem);
-      margin: 1.5rem 0 4rem;
     }
 
     .article-image {
@@ -116,22 +69,6 @@ nav_current: como-empezar-a-meditar.html
       letter-spacing: -0.01em;
     }
 
-    p {
-      margin-bottom: 1rem;
-      color: var(--muted);
-      font-size: 1.03rem;
-    }
-
-    .quote {
-      margin: 1.5rem 0;
-      padding: 1rem 1.2rem;
-      border-left: 4px solid var(--accent);
-      background: rgba(255,255,255,0.58);
-      border-radius: 0 16px 16px 0;
-      color: var(--muted);
-      font-style: italic;
-    }
-
     .steps {
       display: grid;
       gap: 1rem;
@@ -148,13 +85,6 @@ nav_current: como-empezar-a-meditar.html
 
     .step strong { color: var(--accent-dark); }
 
-    .cta {
-      margin-top: 2rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -168,32 +98,10 @@ nav_current: como-empezar-a-meditar.html
       box-shadow: 0 10px 24px rgba(38, 49, 44, 0.05);
     }
 
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      background: linear-gradient(180deg, #8ba78f, #6f8a74);
-      color: white;
-    }
-
     .btn-secondary {
-      background: rgba(255,255,255,0.48);
       border-color: var(--line);
-      color: var(--text);
     }
 
-    .footer {
-      padding: 2rem 0 3rem;
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 640px) {
-      h1 {
-        font-size: 2.3rem;
-        max-width: none;
-      }
-    }
   </style>
 </head>
 
@@ -343,7 +251,7 @@ Una introducción pensada para quienes sienten curiosidad por la meditación y d
 
   <a href="cuanto-tiempo-meditar-al-dia.html" style="text-decoration:none; display:inline-block;">
 
-    <img src="meditador.jpg" style="width:110px; margin:0 auto 0.8rem; display:block; opacity:0.85; border-radius:50%;">
+    <img src="meditador.jpg" alt="Persona meditando sentada junto al agua" style="width:110px; margin:0 auto 0.8rem; display:block; opacity:0.85; border-radius:50%;">
 
     <div class="btn btn-secondary">
       ¿Cuánto tiempo meditar al día?

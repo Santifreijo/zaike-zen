@@ -17,6 +17,7 @@ nav_current: cuanto-tiempo-meditar-al-dia.html
           async src="//gc.zgo.at/count.js"></script>
 
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}">
   <style>
     :root {
       --surface: rgba(255, 253, 248, 0.86);
@@ -29,51 +30,6 @@ nav_current: cuanto-tiempo-meditar-al-dia.html
       --max: 960px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      line-height: 1.75;
-      background:
-        radial-gradient(circle at top left, rgba(232, 239, 231, 0.9), transparent 30%),
-        radial-gradient(circle at bottom right, rgba(220, 232, 220, 0.7), transparent 28%),
-        linear-gradient(180deg, #f7f4ed 0%, #eef3ea 50%, #f7f4ed 100%);
-      min-height: 100vh;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(92%, var(--max));
-      margin: 0 auto;
-    }
-
-    .hero {
-      padding: 5rem 0 3rem;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 0.45rem 0.9rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 0.88rem;
-      color: var(--accent-dark);
-      background: rgba(255,255,255,0.55);
-      margin-bottom: 1.1rem;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 4.2vw, 4.6rem);
-      line-height: 1.08;
-      margin-bottom: 1.2rem;
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      max-width: 13ch;
-    }
-
     h2 {
       font-size: clamp(1.6rem, 2.4vw, 2.3rem);
       line-height: 1.2;
@@ -82,20 +38,13 @@ nav_current: cuanto-tiempo-meditar-al-dia.html
       font-weight: 500;
     }
 
-    p {
-      margin-bottom: 1rem;
-      color: var(--muted);
-      font-size: 1.03rem;
+    .site-nav__brand img {
+      max-width: none;
     }
 
-    .article-card {
-      background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.45);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      padding: clamp(1.5rem, 4vw, 3rem);
-      margin: 1.5rem 0 4rem;
+    .hero > .container > img {
+      display: inline;
+      max-width: none;
     }
 
     .block {
@@ -104,23 +53,6 @@ nav_current: cuanto-tiempo-meditar-al-dia.html
     }
 
     .block:last-child { border-bottom: none; }
-
-    .quote {
-      margin: 1.5rem 0;
-      padding: 1rem 1.2rem;
-      border-left: 4px solid var(--accent);
-      background: rgba(255,255,255,0.58);
-      border-radius: 0 16px 16px 0;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .cta {
-      margin-top: 2rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
 
     .btn {
       display: inline-flex;
@@ -133,31 +65,6 @@ nav_current: cuanto-tiempo-meditar-al-dia.html
       box-shadow: 0 10px 24px rgba(38, 49, 44, 0.05);
     }
 
-    .btn-primary {
-      background: linear-gradient(180deg, #8ba78f, #6f8a74);
-      color: white;
-    }
-
-    .btn-secondary {
-      background: rgba(255,255,255,0.48);
-      border-color: var(--line);
-      color: var(--text);
-    }
-
-    .footer {
-      padding: 2rem 0 3rem;
-      color: var(--muted);
-      text-align: center;
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 640px) {
-
-      h1 {
-        font-size: 2.3rem;
-        max-width: none;
-      }
-    }
   </style>
 </head>
 
@@ -169,7 +76,7 @@ nav_current: cuanto-tiempo-meditar-al-dia.html
       <div class="container">
         <div class="eyebrow">Práctica diaria</div>
         <h1>Cuánto tiempo meditar al día</h1>
-       <img src="reloj-de-arena.jpg" style="width:100%; height:auto; border-radius:20px; margin:1.5rem 0;">
+       <img src="reloj-de-arena.jpg" alt="Reloj de arena con un paisaje zen que simboliza el paso del tiempo" style="width:100%; height:auto; border-radius:20px; margin:1.5rem 0;">
         <p>
           Si te preguntas cuánto tiempo meditar al día, la respuesta es más sencilla de lo que parece: no se trata solo de la duración, sino de crear una práctica posible, honesta y constante.
         </p>

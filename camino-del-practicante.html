@@ -3,7 +3,7 @@ layout: null
 nav_section: camino
 nav_current: camino-del-practicante.html
 ---
-<!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -17,8 +17,73 @@ nav_current: camino-del-practicante.html
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
   <style>
-    .container { width: min(92%, 1120px); margin: 0 auto; }
+    .hero {
+      padding: 5rem 2rem;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin: 0.67em 0 1rem;
+      letter-spacing: normal;
+    }
+
+    .hero p {
+      margin: 1em 0;
+      color: #607068;
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    .section {
+      width: auto;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .cartel-section {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+
+    .camino-texto {
+      max-width: 920px;
+    }
+
+    .cta-section {
+      display: block;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8rem 1.3rem;
+      background: #7e9a84;
+      color: white;
+      border: 0;
+      font-weight: 600;
+      transition: none;
+      box-shadow: none;
+    }
+
+    .button:hover {
+      background: #5f7865;
+      transform: none;
+      box-shadow: none;
+    }
+
+    footer {
+      padding: 2rem;
+      border-top: 0;
+    }
   </style>
 </head>
 
