@@ -2,12 +2,14 @@
 layout: null
 nav_section: empezar
 nav_current: como-empezar-a-meditar.html
+visual_identity: true
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {% include favicon.html %}
 
   <title>Cómo empezar a meditar desde cero | Zaike Zen</title>
 
@@ -16,22 +18,12 @@ nav_current: como-empezar-a-meditar.html
   <link rel="canonical" href="https://zaikezen.es/como-empezar-a-meditar.html" />
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
 
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 
   <style>
-    :root {
-      --bg: #f3f0e8;
-      --surface: rgba(255, 253, 248, 0.86);
-      --text: #26312c;
-      --muted: #607068;
-      --accent: #7e9a84;
-      --accent-dark: #5f7865;
-      --line: rgba(120, 144, 126, 0.2);
-      --shadow: 0 18px 50px rgba(38, 49, 44, 0.08);
-      --max: 960px;
-    }
 
     html { scroll-behavior: smooth; }
 
@@ -102,17 +94,217 @@ nav_current: como-empezar-a-meditar.html
       border-color: var(--line);
     }
 
+    .como-empezar-page {
+      --text: #17251e;
+      --muted: #17251e;
+      --accent-dark: #294d37;
+      position: relative;
+      isolation: isolate;
+      background-image: none;
+    }
+
+    .como-empezar-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #f3f0e8;
+      background-image:
+        linear-gradient(180deg, rgba(226, 236, 234, 0.05), rgba(244, 246, 238, 0.16) 400px, rgba(243, 240, 232, 0.22) 640px),
+        url("{{ '/assets/images/paisajes/fondo-como-empezar-desktop.webp' | relative_url }}");
+      background-position: center top, 30% center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%, cover;
+    }
+
+    .como-empezar-page .site-header {
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse 85% 145% at 75% 0%, rgba(240, 244, 249, 0.98), rgba(230, 238, 246, 0.86) 42%, transparent 85%),
+        radial-gradient(ellipse 70% 150% at 15% 0%, rgba(243, 246, 250, 0.94), rgba(225, 235, 245, 0.62) 50%, transparent 88%),
+        linear-gradient(180deg, rgba(230, 237, 245, 0.72), rgba(230, 237, 245, 0.28) 70%, transparent);
+    }
+
+    .como-empezar-page .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 -4rem;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 28%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 28%, transparent 100%);
+    }
+
+    @supports not ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+      .como-empezar-page .site-header::before {
+        background: linear-gradient(180deg, rgba(238, 244, 250, 0.96) 55%, transparent);
+      }
+    }
+
+    .como-empezar-page main,
+    .como-empezar-page .footer {
+      overflow-x: clip;
+    }
+
+    .como-empezar-page .article-card {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .como-empezar-page .article-card > .article-image {
+      width: min(100%, 32.4rem);
+      margin: 2rem auto;
+      -webkit-mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 46%, transparent 98%);
+      mask-image: radial-gradient(ellipse 52% 52% at 50% 50%, #000 46%, transparent 98%);
+    }
+
+    .como-empezar-page .symbolic-thumbnail {
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, rgba(0, 0, 0, 0.85) 65%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 45%, rgba(0, 0, 0, 0.85) 65%, transparent 100%);
+    }
+
+    .como-empezar-page .hero .container::before,
+    .como-empezar-page .article-card .block::before,
+    .como-empezar-page .footer::before {
+      content: "";
+      position: absolute;
+      inset: -5rem -6rem;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 48% at 31% 27%, rgba(249, 251, 253, 0.68), rgba(239, 246, 252, 0.32) 60%, transparent 100%),
+        radial-gradient(ellipse 70% 48% at 71% 71%, rgba(247, 250, 253, 0.66), rgba(234, 242, 250, 0.3) 60%, transparent 100%),
+        radial-gradient(ellipse 85% 82% at 49% 49%, rgba(248, 250, 253, 0.72) 30%, rgba(237, 245, 252, 0.48) 65%, transparent 100%);
+      -webkit-mask-image:
+        radial-gradient(ellipse 80% 75% at 49% 50%, #000 45%, transparent 100%),
+        linear-gradient(to right, transparent, #000 6rem, #000 calc(100% - 6rem), transparent),
+        linear-gradient(to bottom, transparent, #000 5rem, #000 calc(100% - 5rem), transparent);
+      -webkit-mask-composite: source-in, source-in;
+      mask-image:
+        radial-gradient(ellipse 80% 75% at 49% 50%, #000 45%, transparent 100%),
+        linear-gradient(to right, transparent, #000 6rem, #000 calc(100% - 6rem), transparent),
+        linear-gradient(to bottom, transparent, #000 5rem, #000 calc(100% - 5rem), transparent);
+      mask-composite: intersect, intersect;
+    }
+
+    @supports not ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .como-empezar-page .hero .container::before,
+      .como-empezar-page .article-card .block::before,
+      .como-empezar-page .footer::before {
+        -webkit-mask-image: none;
+        mask-image: none;
+        background:
+          radial-gradient(ellipse 42% 38% at 45% 44%, rgba(249, 251, 253, 0.78), rgba(239, 246, 252, 0.4) 65%, transparent 100%),
+          radial-gradient(ellipse 40% 38% at 58% 57%, rgba(247, 250, 253, 0.76), rgba(234, 242, 250, 0.38) 65%, transparent 100%);
+      }
+    }
+
+    .como-empezar-page .hero .container::after,
+    .como-empezar-page .article-card .block::after {
+      content: "";
+      position: absolute;
+      inset: -1rem -3rem;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 25% 14% at 8% 24%, rgba(235, 243, 251, 0.16), transparent 100%),
+        radial-gradient(ellipse 28% 12% at 91% 76%, rgba(239, 246, 252, 0.14), transparent 100%);
+    }
+
+    .como-empezar-page .eyebrow,
+    .como-empezar-page .article-card :is(.step, .quote) {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .como-empezar-page main :is(h1, h2, p, .eyebrow, .step, .step strong, .quote),
+    .como-empezar-page :is(.hero, .article-card) :is(p, .step, .quote),
+    .como-empezar-page .footer p {
+      color: #000;
+    }
+
+    .como-empezar-page .article-card p a {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    .como-empezar-page .btn-secondary {
+      color: #17251e;
+      background: rgba(255, 253, 248, 0.92);
+    }
+
+    .como-empezar-page main a:focus-visible {
+      outline: 3px solid #284d3b;
+      outline-offset: 4px;
+    }
+
+    .como-empezar-page .footer {
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+    }
+
+    @media (min-width: 901px) {
+      .como-empezar-page .hero .container,
+      .como-empezar-page .article-card {
+        width: min(50%, 38rem);
+        margin-left: clamp(5rem, 12vw, 14rem);
+        margin-right: auto;
+      }
+    }
+
+    @media (min-width: 1201px) {
+      .como-empezar-page .hero .container {
+        width: min(54%, 41.5rem);
+      }
+
+      .como-empezar-page .article-card .block {
+        width: calc(100% + 3.5rem);
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 900px) {
+      .como-empezar-page .hero .container,
+      .como-empezar-page .article-card {
+        width: min(72%, 38rem);
+        margin-left: clamp(2rem, 8vw, 6rem);
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .como-empezar-page::before {
+        background-image:
+          linear-gradient(180deg, rgba(226, 236, 234, 0.05), rgba(244, 246, 238, 0.16) 400px, rgba(243, 240, 232, 0.22) 640px),
+          url("{{ '/assets/images/paisajes/fondo-como-empezar-mobile.webp' | relative_url }}");
+      }
+
+      .como-empezar-page .article-card > .article-image {
+        width: min(100%, calc(55.2vw - clamp(1.8rem, 4.8vw, 3.6rem)));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .como-empezar-page .btn { transition: none; }
+      .como-empezar-page .btn:hover { transform: none; }
+    }
+
   </style>
 </head>
 
-<body>
+<body class="landscape-page como-empezar-page">
   {% include site-navigation.html %}
 
   <main>
     <section class="hero">
       <div class="container">
         <div class="eyebrow">Guía para principiantes</div>
-        <h1>Cómo empezar a meditar desde cero</h1>
+        <h1>Cómo empezar a <span class="landscape-title-second-line">meditar desde cero</span></h1>
       <p>
 Si te preguntas cómo empezar a meditar desde cero, esta guía te ofrece una forma sencilla, clara y práctica de dar los primeros pasos. 
 Una introducción pensada para quienes sienten curiosidad por la meditación y desean comenzar sin prisas, sin rigidez y con una orientación clara.
@@ -120,8 +312,6 @@ Una introducción pensada para quienes sienten curiosidad por la meditación y d
     </section>
 
     <article class="container article-card">
-      <img src="meditacion.jpg" alt="Meditación, atención y transformación interior" class="article-image">
-
       <section class="block">
         <h2>Cuando aparece la necesidad de detenerse</h2>
         <p>
@@ -140,6 +330,8 @@ Una introducción pensada para quienes sienten curiosidad por la meditación y d
           ¿Te gustaría conocerte mejor? ¿Tienes curiosidad?
         </div>
       </section>
+
+      <img src="assets/images/iniciacion/meditacion.jpg" alt="Meditación, atención y transformación interior" class="article-image">
 
       <section class="block">
         <h2>Qué es meditar</h2>
@@ -251,7 +443,7 @@ Una introducción pensada para quienes sienten curiosidad por la meditación y d
 
   <a href="cuanto-tiempo-meditar-al-dia.html" style="text-decoration:none; display:inline-block;">
 
-    <img src="meditador.jpg" alt="Persona meditando sentada junto al agua" style="width:110px; margin:0 auto 0.8rem; display:block; opacity:0.85; border-radius:50%;">
+    <img src="assets/images/iniciacion/meditador.jpg" alt="Persona meditando sentada junto al agua" class="symbolic-thumbnail">
 
     <div class="btn btn-secondary">
       ¿Cuánto tiempo meditar al día?

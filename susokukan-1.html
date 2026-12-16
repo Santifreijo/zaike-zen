@@ -2,12 +2,14 @@
 layout: null
 nav_section: estabilizacion
 nav_current: susokukan-1.html
+visual_identity: true
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include favicon.html %}
 
   <title>Susokukan 1 · Contar las respiraciones | Zaike Zen</title>
 <meta name="description" content="Práctica de Susokukan 1 para estabilizar la atención mediante diferentes tipos de respiración y el conteo progresivo de las respiraciones.">
@@ -15,11 +17,37 @@ nav_current: susokukan-1.html
 <link rel="canonical" href="https://zaikezen.es/susokukan-1.html">
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practice-landscape.css' | relative_url }}">
 
   <style>
+    .susokukan-page {
+      --practice-background-desktop: url("{{ '/assets/images/paisajes/fondo-susokukan-desktop.webp' | relative_url }}");
+      --practice-background-mobile: url("{{ '/assets/images/paisajes/fondo-susokukan-mobile.webp' | relative_url }}");
+    }
+
+    .susokukan-page .practice-text {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    @supports ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .susokukan-page :is(.hero-content h1, .hero-content p, .practice-prose h2, .practice-prose h3, .practice-prose p, footer p)::before {
+        inset: -1.6rem -2.25rem;
+        -webkit-mask-image:
+          linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent),
+          linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+        mask-image:
+          linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent),
+          linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+      }
+    }
+
    .nanso-cartel-wrapper {
   width: min(100%, 1000px);
   margin: 0 auto;
@@ -705,8 +733,13 @@ box-shadow:
       margin: 0 auto 1rem;
     }
 
-    .nanso-cartel-wrapper.is-animation-paused [aria-hidden="true"] {
+    .nanso-cartel-wrapper > [aria-hidden="true"] {
       animation-play-state: paused;
+      visibility: hidden;
+    }
+
+    .nanso-cartel-wrapper > [aria-hidden="true"].is-breath-active {
+      visibility: visible;
     }
 
     .susokukan-expand-button {
@@ -726,6 +759,11 @@ box-shadow:
       box-shadow: 0 8px 20px rgba(38, 49, 44, 0.04);
     }
 
+    .susokukan-page .susokukan-expand-button {
+      background: rgba(255, 253, 248, 0.94);
+      color: #17251e;
+    }
+
     .susokukan-expand-button:hover,
     .susokukan-expand-button:focus-visible {
       transform: translateY(-1px);
@@ -735,7 +773,7 @@ box-shadow:
 
     .susokukan-expand-button:focus-visible,
     .susokukan-modal-close:focus-visible {
-      outline: 3px solid #5f7865;
+      outline: 3px solid #284d3b;
       outline-offset: 3px;
     }
 
@@ -779,7 +817,7 @@ box-shadow:
       overflow: hidden;
     }
 
-    body.susokukan-lightbox-open::before {
+    body.susokukan-lightbox-open::after {
       position: fixed;
       z-index: 9998;
       inset: 0;
@@ -823,6 +861,17 @@ box-shadow:
       box-shadow: 0 10px 24px rgba(38, 49, 44, 0.05);
     }
 
+    .susokukan-page .audio-block {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .susokukan-page .audio-block h3 {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
     .audio-block h3 {
       margin: 0 0 0.9rem;
       color: #2f3a34;
@@ -844,11 +893,14 @@ box-shadow:
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .nanso-cartel-wrapper > [aria-hidden="true"].is-breath-active {
+        visibility: hidden;
+      }
     }
   </style>
 </head>
 
-<body>
+<body class="landscape-page practice-landscape susokukan-page">
 
 {% include site-navigation.html %}
 
@@ -860,7 +912,7 @@ box-shadow:
     </div>
   </section>
 
-  <section class="section practice-block" aria-labelledby="la-practica-titulo">
+  <section class="section practice-block practice-prose" aria-labelledby="la-practica-titulo">
     <h2 id="la-practica-titulo">La práctica</h2>
     <div class="practice-text">
       <p>Nuestra postura está ya estable y equilibrada, el cuerpo suelto y relajado, sentimos la unión de cuerpo y mente, y nos abrimos poco a poco, más y más, a la meditación. La práctica continúa con el ejercicio de los diferentes tipos de respiraciones. Como ya se ha comentado, la respiración es uno de los pilares de la meditación y, en este momento, adquiere mayor detenimiento. Hay muchos tipos de respiraciones involucradas en la práctica de la meditación.</p>
@@ -874,13 +926,13 @@ box-shadow:
     
   </section>
 
-   <section class="section nanso-section" aria-labelledby="respiraciones-titulo">
+   <section class="section nanso-section practice-prose" aria-labelledby="respiraciones-titulo">
     <h2 id="respiraciones-titulo">Las cuatro respiraciones</h2>
 
     <div class="nanso-cartel-wrapper" aria-label="Cartel de Susokukan 1 con las cuatro respiraciones">
       <img
         class="nanso-cartel"
-src="cartel-susokukan-1-base.png"
+src="assets/images/estabilizacion/susokukan/cartel-susokukan-1-base.png"
         alt="Susokukan 1: esquema de las cuatro respiraciones Cabeza-Tanden, Tanden-Pies, Pies-Tierra y Pies-Tierra en espiral."
       >
       <button
@@ -917,7 +969,7 @@ src="cartel-susokukan-1-base.png"
       <div class="audio-block">
         <h3>1. Cabeza → Tanden</h3>
         <audio controls preload="metadata">
-         <source src="susokukan-1-cabeza-tanden.mp3" type="audio/mpeg">
+         <source src="assets/audio/susokukan-1-cabeza-tanden.mp3" type="audio/mpeg">
           Tu navegador no admite la reproducción de audio.
         </audio>
       </div>
@@ -925,7 +977,7 @@ src="cartel-susokukan-1-base.png"
       <div class="audio-block">
         <h3>2. Tanden → Pies</h3>
         <audio controls preload="metadata">
-          <source src="susokukan-1-tanden-pies.mp3" type="audio/mpeg">
+          <source src="assets/audio/susokukan-1-tanden-pies.mp3" type="audio/mpeg">
           Tu navegador no admite la reproducción de audio.
         </audio>
       </div>
@@ -933,7 +985,7 @@ src="cartel-susokukan-1-base.png"
       <div class="audio-block">
         <h3>3. Pies → Tierra</h3>
         <audio controls preload="metadata">
-          <source src="susokukan-1-pies-tierra.mp3" type="audio/mpeg">
+          <source src="assets/audio/susokukan-1-pies-tierra.mp3" type="audio/mpeg">
           Tu navegador no admite la reproducción de audio.
         </audio>
       </div>
@@ -941,13 +993,13 @@ src="cartel-susokukan-1-base.png"
       <div class="audio-block">
         <h3>4. Pies → Tierra en espiral</h3>
         <audio controls preload="metadata">
-         <source src="susokukan-1-pies-tierra-en-espiral.mp3" type="audio/mpeg">
+         <source src="assets/audio/susokukan-1-pies-tierra-en-espiral.mp3" type="audio/mpeg">
           Tu navegador no admite la reproducción de audio.
         </audio>
       </div>
     </div>
   </section>
-  <section class="section practice-block" aria-labelledby="tipos-respiracion-titulo">
+  <section class="section practice-block practice-prose" aria-labelledby="tipos-respiracion-titulo">
     <h2 id="tipos-respiracion-titulo">Tipos de respiración</h2>
 
     <div class="practice-text">
@@ -965,7 +1017,7 @@ src="cartel-susokukan-1-base.png"
     </div>
   </section>
  
-  <section class="section practice-block" aria-labelledby="progresion-titulo">
+  <section class="section practice-block practice-prose" aria-labelledby="progresion-titulo">
     <h2 id="progresion-titulo">Progresión en la práctica</h2>
 
     <div class="practice-text">
@@ -988,7 +1040,7 @@ src="cartel-susokukan-1-base.png"
     const closeButton = document.querySelector('[data-susokukan-lightbox-close]');
     const pauseButtons = document.querySelectorAll('[data-susokukan-pause]');
     const modalPauseButton = diagram ? diagram.querySelector('[data-susokukan-pause]') : null;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     if (!diagram || !openButton || !closeButton) return;
 
@@ -997,6 +1049,68 @@ src="cartel-susokukan-1-base.png"
     let backgroundInertState = [];
     let diagramWidth = 0;
     let diagramHeight = 0;
+    const breathSelectors = [
+      '.susokukan-halo',
+      '.susokukan-halo-2a, .susokukan-halo-2b',
+      '.susokukan-halo-3a, .susokukan-halo-3b, .susokukan-raices-3',
+      '.susokukan-halo-4a, .susokukan-halo-4b, .susokukan-espiral-4'
+    ];
+    const breaths = breathSelectors.map((selector) => {
+      const elements = Array.from(diagram.querySelectorAll(selector));
+      return { elements, animations: elements.flatMap((element) => element.getAnimations()) };
+    });
+    const duration = 9000;
+    const segmentDuration = duration + 1000;
+    const cycleDuration = segmentDuration * breaths.length;
+    let elapsed = 0;
+    let startedAt = 0;
+    let frame = null;
+    let paused = false;
+
+    const renderSequence = (time) => {
+      const activeIndex = Math.floor(time / segmentDuration);
+      const breathTime = time % segmentDuration;
+      breaths.forEach((breath, index) => {
+        const active = !reducedMotion.matches && index === activeIndex && breathTime < duration;
+        breath.elements.forEach((element) => element.classList.toggle('is-breath-active', active));
+        if (active) breath.animations.forEach((animation) => { animation.currentTime = breathTime; });
+      });
+    };
+
+    const animateSequence = (now) => {
+      renderSequence((elapsed + now - startedAt) % cycleDuration);
+      frame = requestAnimationFrame(animateSequence);
+    };
+
+    const updatePlayback = () => {
+      const restoreModalFocus = reducedMotion.matches && isOpen && document.activeElement === modalPauseButton;
+      if (frame !== null && (paused || reducedMotion.matches || document.hidden)) {
+        elapsed = (elapsed + performance.now() - startedAt) % cycleDuration;
+        cancelAnimationFrame(frame);
+        frame = null;
+      }
+      renderSequence(frame === null ? elapsed : (elapsed + performance.now() - startedAt) % cycleDuration);
+      pauseButtons.forEach((button) => {
+        button.hidden = reducedMotion.matches || (button === modalPauseButton && !isOpen);
+        button.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+        button.setAttribute('aria-label', `${button.textContent} de Susokukan`);
+      });
+      if (restoreModalFocus) closeButton.focus();
+      if (frame === null && !paused && !reducedMotion.matches && !document.hidden) {
+        startedAt = performance.now();
+        frame = requestAnimationFrame(animateSequence);
+      }
+    };
+
+    pauseButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        paused = !paused;
+        updatePlayback();
+      });
+    });
+    reducedMotion.addEventListener('change', updatePlayback);
+    document.addEventListener('visibilitychange', updatePlayback);
+    updatePlayback();
 
     const getBackgroundSiblings = () => {
       const siblings = [];
@@ -1062,7 +1176,7 @@ src="cartel-susokukan-1-base.png"
       diagram.setAttribute('tabindex', '-1');
       document.body.classList.add('susokukan-lightbox-open');
       closeButton.hidden = false;
-      modalPauseButton.hidden = reducedMotion;
+      modalPauseButton.hidden = reducedMotion.matches;
       openButton.setAttribute('aria-expanded', 'true');
 
       backgroundInertState = getBackgroundSiblings().map((element) => ({
@@ -1079,19 +1193,6 @@ src="cartel-susokukan-1-base.png"
     });
 
     closeButton.addEventListener('click', closeLightbox);
-
-    if (!reducedMotion) {
-      pauseButtons.forEach((button) => {
-        if (button !== modalPauseButton) button.hidden = false;
-        button.addEventListener('click', () => {
-          const paused = diagram.classList.toggle('is-animation-paused');
-          pauseButtons.forEach((control) => {
-            control.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
-            control.setAttribute('aria-label', `${control.textContent} de Susokukan`);
-          });
-        });
-      });
-    }
 
     document.addEventListener('click', (event) => {
       if (isOpen && event.target !== openButton && !diagram.contains(event.target)) {

@@ -2,12 +2,14 @@
 layout: null
 nav_section: camino
 nav_current: camino-del-practicante.html
+visual_identity: true
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include favicon.html %}
 
   <title>El Camino del Practicante | Zaike Zen</title>
   <meta name="description" content="Las Diez Imágenes del Boyero interpretadas desde Zaike Zen como mapa simbólico del camino de la práctica.">
@@ -15,9 +17,10 @@ nav_current: camino-del-practicante.html
   <link rel="canonical" href="https://zaikezen.es/camino-del-practicante.html">
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
   <style>
     .hero {
       padding: 5rem 2rem;
@@ -84,10 +87,256 @@ nav_current: camino-del-practicante.html
       padding: 2rem;
       border-top: 0;
     }
+
+    .camino-page {
+      --text: #17251e;
+      --muted: #17251e;
+      --accent-dark: #294d37;
+      position: relative;
+      isolation: isolate;
+      background-image: none;
+    }
+
+    .camino-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #f3f0e8;
+      background-image:
+        linear-gradient(180deg, rgba(226, 236, 234, 0.05), rgba(244, 246, 238, 0.16) 400px, rgba(243, 240, 232, 0.22) 640px),
+        url("{{ '/assets/images/paisajes/fondo-camino-del-practicante-desktop.webp' | relative_url }}");
+      background-position: center top, 30% center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%, cover;
+    }
+
+    .camino-page .site-header {
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse 85% 145% at 75% 0%, rgba(240, 244, 249, 0.98), rgba(230, 238, 246, 0.86) 42%, transparent 85%),
+        radial-gradient(ellipse 70% 150% at 15% 0%, rgba(243, 246, 250, 0.94), rgba(225, 235, 245, 0.62) 50%, transparent 88%),
+        linear-gradient(180deg, rgba(230, 237, 245, 0.72), rgba(230, 237, 245, 0.28) 70%, transparent);
+    }
+
+    .camino-page .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 -4rem;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 28%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 28%, transparent 100%);
+    }
+
+    @supports not ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+      .camino-page .site-header::before {
+        background: linear-gradient(180deg, rgba(238, 244, 250, 0.96) 55%, transparent);
+      }
+    }
+
+    .camino-page main,
+    .camino-page footer {
+      overflow-x: clip;
+    }
+
+    .camino-page .hero {
+      background: transparent;
+      text-align: left;
+    }
+
+    .camino-page .hero h1 {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    .camino-page .hero-content,
+    .camino-page .camino-texto {
+      max-width: 44rem;
+    }
+
+    .camino-page .hero-content,
+    .camino-page .camino-texto,
+    .camino-page .cartel-actions,
+    .camino-page footer p {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .camino-page .hero-content::before,
+    .camino-page .camino-texto::before,
+    .camino-page .cartel-actions::before,
+    .camino-page footer p::before {
+      content: "";
+      position: absolute;
+      inset: -5rem -6rem;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 48% at 31% 27%, rgba(249, 251, 253, 0.68), rgba(239, 246, 252, 0.32) 60%, transparent 100%),
+        radial-gradient(ellipse 70% 48% at 71% 71%, rgba(247, 250, 253, 0.66), rgba(234, 242, 250, 0.3) 60%, transparent 100%),
+        radial-gradient(ellipse 85% 82% at 49% 49%, rgba(248, 250, 253, 0.72) 30%, rgba(237, 245, 252, 0.48) 65%, transparent 100%);
+      -webkit-mask-image:
+        radial-gradient(ellipse 80% 75% at 49% 50%, #000 45%, transparent 100%),
+        linear-gradient(to right, transparent, #000 6rem, #000 calc(100% - 6rem), transparent),
+        linear-gradient(to bottom, transparent, #000 5rem, #000 calc(100% - 5rem), transparent);
+      -webkit-mask-composite: source-in, source-in;
+      mask-image:
+        radial-gradient(ellipse 80% 75% at 49% 50%, #000 45%, transparent 100%),
+        linear-gradient(to right, transparent, #000 6rem, #000 calc(100% - 6rem), transparent),
+        linear-gradient(to bottom, transparent, #000 5rem, #000 calc(100% - 5rem), transparent);
+      mask-composite: intersect, intersect;
+    }
+
+    @supports not ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .camino-page .hero-content::before,
+      .camino-page .camino-texto::before,
+      .camino-page .cartel-actions::before,
+      .camino-page footer p::before {
+        -webkit-mask-image: none;
+        mask-image: none;
+        background:
+          radial-gradient(ellipse 42% 38% at 45% 44%, rgba(249, 251, 253, 0.78), rgba(239, 246, 252, 0.4) 65%, transparent 100%),
+          radial-gradient(ellipse 40% 38% at 58% 57%, rgba(247, 250, 253, 0.76), rgba(234, 242, 250, 0.38) 65%, transparent 100%);
+      }
+    }
+
+    .camino-page .hero :is(h1, p),
+    .camino-page .camino-texto :is(h2, p, blockquote),
+    .camino-page footer p {
+      color: #000;
+    }
+
+    .camino-page .camino-texto blockquote {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .camino-page .cartel-boyero {
+      position: relative;
+      isolation: isolate;
+      max-width: 980px;
+    }
+
+    .camino-page .cartel-boyero::before {
+      content: "";
+      position: absolute;
+      inset: -2rem -3rem;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 42% at 44% 26%, rgba(244, 248, 251, 0.42), transparent 100%),
+        radial-gradient(ellipse 68% 45% at 57% 73%, rgba(236, 244, 250, 0.38), transparent 100%);
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
+        linear-gradient(to bottom, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
+        linear-gradient(to bottom, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+      mask-composite: intersect;
+    }
+
+    @supports not ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .camino-page .cartel-boyero::before {
+        -webkit-mask-image: none;
+        mask-image: none;
+        background:
+          radial-gradient(ellipse 42% 34% at 45% 36%, rgba(244, 248, 251, 0.42), transparent 100%),
+          radial-gradient(ellipse 40% 30% at 55% 64%, rgba(236, 244, 250, 0.38), transparent 100%);
+      }
+    }
+
+    .camino-page .cartel-boyero img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .camino-page .cartel-imagen {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .camino-page .cartel-imagen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: url("{{ '/assets/images/camino/cartel-camino-del-boyero-sin-sello.png' | relative_url }}") center / 100% 100% no-repeat;
+      filter: blur(18px);
+      opacity: 0.7;
+      transform: scale(1.015);
+    }
+
+    .camino-page .cartel-actions {
+      width: fit-content;
+      margin: 1.5rem auto 0;
+    }
+
+    .camino-page .cartel-actions a {
+      display: inline-block;
+      padding: 0.4rem;
+      color: #17234e;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .camino-page .button {
+      padding: 0.95rem 1.3rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.92);
+      color: #17251e;
+    }
+
+    .camino-page .button:hover {
+      background: rgba(255, 253, 248, 0.98);
+      color: #17251e;
+    }
+
+    .camino-page main a:focus-visible {
+      outline: 3px solid #284d3b;
+      outline-offset: 4px;
+    }
+
+    .camino-page footer {
+      background: transparent;
+    }
+
+    .camino-page footer p {
+      width: fit-content;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 901px) {
+      .camino-page .hero p,
+      .camino-page .camino-texto {
+        position: relative;
+        left: clamp(0px, 5vw, 4rem);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .camino-page::before {
+        background-image:
+          linear-gradient(180deg, rgba(226, 236, 234, 0.05), rgba(244, 246, 238, 0.16) 400px, rgba(243, 240, 232, 0.22) 640px),
+          url("{{ '/assets/images/paisajes/fondo-camino-del-practicante-mobile.webp' | relative_url }}");
+      }
+    }
   </style>
 </head>
 
-<body>
+<body class="landscape-page camino-page">
 
 {% include site-navigation.html %}
 
@@ -105,8 +354,14 @@ nav_current: camino-del-practicante.html
 
   <section class="section cartel-section">
     <figure class="cartel-boyero">
-      <img src="cartel-camino-del-boyero.jpg"
-           alt="Cartel El Camino del Boyero, una metáfora del despertar cotidiano">
+      <div class="cartel-imagen">
+        <img src="assets/images/camino/cartel-camino-del-boyero-sin-sello.png"
+             alt="Cartel El Camino del Boyero, una metáfora del despertar cotidiano"
+             width="1024" height="1536">
+      </div>
+      <figcaption class="cartel-actions">
+        <a href="{{ '/assets/images/camino/cartel-camino-del-boyero-sin-sello.png' | relative_url }}">Abrir el cartel para ampliarlo</a>
+      </figcaption>
     </figure>
   </section>
 

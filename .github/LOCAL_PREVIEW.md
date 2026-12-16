@@ -35,7 +35,7 @@ En la terminal del servidor, pulsa `Ctrl+C`. Esto detiene Jekyll y libera el pue
 Una respuesta correcta a un rango debe ser `206 Partial Content` y contener `Content-Range`. Para comprobar `If-Range` con el ETag actual:
 
 ```powershell
-$url = 'http://127.0.0.1:4178/atencion.mp3'
+$url = 'http://127.0.0.1:4178/assets/audio/atencion.mp3'
 $etag = (curl.exe -sS -I $url | Select-String '^Etag:').Line -replace '^Etag:\s*', ''
 curl.exe -sS -D - -H 'Range: bytes=0-0' -H "If-Range: $etag" -o NUL $url
 ```

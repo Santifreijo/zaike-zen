@@ -2,12 +2,14 @@
 layout: null
 nav_section: estabilizacion
 nav_current: como-estabilizar.html
+visual_identity: true
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include favicon.html %}
 
   <title>Cómo estabilizar | Zaike Zen</title>
   <meta name="description" content="Estructura inicial de la fase Estabilizacion en Zaike Zen.">
@@ -15,10 +17,11 @@ nav_current: como-estabilizar.html
   <link rel="canonical" href="https://zaikezen.es/como-estabilizar.html">
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
   <style>
     .hero {
       padding: 5rem 2rem 2.5rem;
@@ -70,25 +73,35 @@ nav_current: como-estabilizar.html
 
     .estabilizacion-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 1.3rem;
     }
 
     .estabilizacion-card {
+      grid-column: span 2;
+      box-sizing: border-box;
       min-height: 180px;
       padding: 1.55rem;
       background: rgba(255, 253, 248, 0.82);
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 24px;
       box-shadow: 0 18px 50px rgba(38, 49, 44, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
       gap: 1rem;
+    }
+
+    .estabilizacion-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    .estabilizacion-card:nth-child(5) {
+      grid-column: 4 / span 2;
     }
 
     .estabilizacion-card h3 {
       margin: 0;
+      min-height: 3.4em;
       font-size: 1.2rem;
       color: #26312c;
     }
@@ -100,8 +113,11 @@ nav_current: como-estabilizar.html
 
     .card-media {
       width: 100%;
+      aspect-ratio: 2 / 3;
       margin: 0;
-      display: block;
+      display: grid;
+      align-items: start;
+      justify-items: center;
       border-radius: 18px;
       overflow: hidden;
       background: rgba(255, 255, 255, 0.24);
@@ -110,6 +126,7 @@ nav_current: como-estabilizar.html
     .card-media img {
       width: 100%;
       height: auto;
+      max-height: 100%;
       display: block;
       object-fit: contain;
       object-position: center center;
@@ -200,19 +217,262 @@ nav_current: como-estabilizar.html
       box-shadow: none;
     }
 
+    .estabilizar-page {
+      --text: #17251e;
+      --muted: #17251e;
+      --accent-dark: #294d37;
+      position: relative;
+      isolation: isolate;
+      background-image: none;
+    }
+
+    .estabilizar-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: #f3f0e8;
+      background-image:
+        linear-gradient(180deg, rgba(226, 236, 234, 0.05), rgba(244, 246, 238, 0.16) 400px, rgba(243, 240, 232, 0.22) 640px),
+        url("{{ '/assets/images/paisajes/fondo-como-estabilizar-desktop.webp' | relative_url }}");
+      background-position: center top, 30% center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%, cover;
+    }
+
+    .estabilizar-page .site-header {
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse 85% 145% at 75% 0%, rgba(240, 244, 249, 0.98), rgba(230, 238, 246, 0.86) 42%, transparent 85%),
+        radial-gradient(ellipse 70% 150% at 15% 0%, rgba(243, 246, 250, 0.94), rgba(225, 235, 245, 0.62) 50%, transparent 88%),
+        linear-gradient(180deg, rgba(230, 237, 245, 0.96), rgba(230, 237, 245, 0.94) 70%, transparent);
+    }
+
+    .estabilizar-page .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 -4rem;
+      z-index: -1;
+      pointer-events: none;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 28%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 28%, transparent 100%);
+    }
+
+    @supports not ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+      .estabilizar-page .site-header::before {
+        background: linear-gradient(180deg, rgba(238, 244, 250, 0.96) 55%, transparent);
+      }
+    }
+
+    .estabilizar-page main,
+    .estabilizar-page footer {
+      overflow-x: clip;
+    }
+
+    .estabilizar-page .hero,
+    .estabilizar-page footer {
+      background: transparent;
+    }
+
+    .estabilizar-page .hero-content,
+    .estabilizar-page .intro-estabilizacion,
+    .estabilizar-page .recorrido-practica,
+    .estabilizar-page .estabilizacion-card > div,
+    .estabilizar-page .nota-estabilizacion,
+    .estabilizar-page footer p {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .estabilizar-page .hero-content::before,
+    .estabilizar-page .intro-estabilizacion::before,
+    .estabilizar-page .recorrido-practica::before,
+    .estabilizar-page .estabilizacion-card > div::before,
+    .estabilizar-page .nota-estabilizacion::before,
+    .estabilizar-page footer p::before {
+      content: "";
+      position: absolute;
+      inset: -3rem -3rem;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 48% at 31% 27%, rgba(249, 251, 253, 0.8), rgba(239, 246, 252, 0.55) 60%, transparent 100%),
+        radial-gradient(ellipse 70% 48% at 71% 71%, rgba(247, 250, 253, 0.8), rgba(234, 242, 250, 0.55) 60%, transparent 100%),
+        radial-gradient(ellipse 85% 82% at 49% 49%, rgba(248, 250, 253, 0.9) 30%, rgba(237, 245, 252, 0.7) 65%, transparent 100%);
+      -webkit-mask-image:
+        radial-gradient(ellipse 80% 75% at 49% 50%, #000 45%, transparent 100%),
+        linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
+        linear-gradient(to bottom, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+      -webkit-mask-composite: source-in, source-in;
+      mask-image:
+        radial-gradient(ellipse 80% 75% at 49% 50%, #000 45%, transparent 100%),
+        linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent),
+        linear-gradient(to bottom, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+      mask-composite: intersect, intersect;
+    }
+
+    @supports not ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .estabilizar-page .hero-content::before,
+      .estabilizar-page .intro-estabilizacion::before,
+      .estabilizar-page .recorrido-practica::before,
+      .estabilizar-page .estabilizacion-card > div::before,
+      .estabilizar-page .nota-estabilizacion::before,
+      .estabilizar-page footer p::before {
+        -webkit-mask-image: none;
+        mask-image: none;
+        background: radial-gradient(ellipse at center, rgba(249, 251, 253, 0.95) 35%, transparent 100%);
+      }
+    }
+
+    .estabilizar-page :is(.hero h1, .hero p, .intro-estabilizacion, .intro-estabilizacion p, .estabilizacion-card h3, .estabilizacion-card p, .nota-estabilizacion, .nota-estabilizacion p, footer p) {
+      color: #000;
+    }
+
+    .estabilizar-page .estabilizacion-card {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .estabilizar-page .intro-estabilizacion::before,
+    .estabilizar-page .nota-estabilizacion::before {
+      opacity: 0.8;
+    }
+
+    .estabilizar-page :is(.intro-estabilizacion, .nota-estabilizacion) p {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .estabilizar-page :is(.intro-estabilizacion, .nota-estabilizacion) p::before {
+      content: "";
+      position: absolute;
+      inset: -1rem -1.5rem;
+      z-index: -1;
+      pointer-events: none;
+      background: rgba(249, 251, 253, 0.55);
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent),
+        linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent),
+        linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+      mask-composite: intersect;
+    }
+
+    @supports not ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .estabilizar-page :is(.intro-estabilizacion, .nota-estabilizacion) p::before {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+    }
+
+    .estabilizar-page .card-media {
+      background: transparent;
+    }
+
+    .estabilizar-page .card-media img {
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
+        linear-gradient(to bottom, transparent, #000 1%, #000 99%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent),
+        linear-gradient(to bottom, transparent, #000 1%, #000 99%, transparent);
+      mask-composite: intersect;
+    }
+
+    .estabilizar-page .recorrido-paso,
+    .estabilizar-page .estado-preparacion {
+      color: #17251e;
+      background: rgba(255, 253, 248, 0.92);
+    }
+
+    .estabilizar-page .recorrido-paso.activo {
+      background: rgba(219, 231, 223, 0.98);
+      border-color: rgba(93, 122, 100, 0.45);
+      font-weight: 700;
+    }
+
+    .estabilizar-page .recorrido-flecha {
+      color: #17251e;
+    }
+
+    .estabilizar-page .button {
+      justify-self: center;
+      min-width: 9rem;
+      padding: 0.95rem 1.3rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.92);
+      color: #17251e;
+      text-align: center;
+    }
+
+    .estabilizar-page .button:hover {
+      background: rgba(255, 253, 248, 0.98);
+      color: #17251e;
+    }
+
+    .estabilizar-page main a:focus-visible {
+      outline: 3px solid #284d3b;
+      outline-offset: 4px;
+    }
+
+    .estabilizar-page footer p {
+      width: fit-content;
+      margin: 0 auto;
+    }
+
     @media (max-width: 900px) {
+      .estabilizar-page::before {
+        background-image:
+          linear-gradient(180deg, rgba(226, 236, 234, 0.05), rgba(244, 246, 238, 0.16) 400px, rgba(243, 240, 232, 0.22) 640px),
+          url("{{ '/assets/images/paisajes/fondo-como-estabilizar-mobile.webp' | relative_url }}");
+      }
+
       .estabilizacion-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .estabilizacion-card,
+      .estabilizacion-card:nth-child(4) {
+        grid-column: auto;
+      }
+
+      .estabilizacion-card:nth-child(5) {
+        grid-column: 1 / -1;
+        width: calc((100% - 1.3rem) / 2);
+        justify-self: center;
       }
 
       .recorrido-practica {
         flex-wrap: wrap;
       }
     }
+
+    @media (max-width: 600px) {
+      .estabilizacion-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .estabilizacion-card:nth-child(5) {
+        grid-column: auto;
+        width: auto;
+        justify-self: stretch;
+      }
+
+      .estabilizacion-card h3 {
+        min-height: 0;
+      }
+    }
   </style>
 </head>
 
-<body>
+<body class="landscape-page estabilizar-page">
 
 {% include site-navigation.html %}
 
@@ -246,7 +506,7 @@ nav_current: como-estabilizar.html
     <div class="estabilizacion-grid">
       <article class="estabilizacion-card">
         <figure class="card-media">
-          <img src="tarjeta-automasaje.jpg" alt="Automasaje" class="tarjeta-estabilizacion" hidden onload="this.hidden=false; this.parentElement.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/automasaje/tarjeta-automasaje.jpg" alt="Automasaje" class="tarjeta-estabilizacion" hidden onload="this.hidden=false;" onerror="this.hidden=true;">
         </figure>
         <div>
           <h3>Automasaje</h3>
@@ -257,7 +517,7 @@ nav_current: como-estabilizar.html
 
       <article class="estabilizacion-card">
         <figure class="card-media">
-          <img src="tarjeta-meditacion-en-movimiento.jpg" alt="Meditación en movimiento" class="tarjeta-estabilizacion" hidden onload="this.hidden=false; this.parentElement.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/movimiento/tarjeta-meditacion-en-movimiento.jpg" alt="Meditación en movimiento" class="tarjeta-estabilizacion" hidden onload="this.hidden=false;" onerror="this.hidden=true;">
         </figure>
         <div>
           <h3>Meditación en movimiento</h3>
@@ -268,7 +528,7 @@ nav_current: como-estabilizar.html
 
       <article class="estabilizacion-card">
         <figure class="card-media">
-          <img src="tarjeta-hogenchaku.jpg" alt="Hogenchaku" class="tarjeta-estabilizacion" hidden onload="this.hidden=false; this.parentElement.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/hogenchaku/tarjeta-hogenchaku.jpg" alt="Hogenchaku" class="tarjeta-estabilizacion" hidden onload="this.hidden=false;" onerror="this.hidden=true;">
         </figure>
         <div>
           <h3>Hogenchaku</h3>
@@ -279,7 +539,7 @@ nav_current: como-estabilizar.html
 
       <article class="estabilizacion-card">
         <figure class="card-media">
-          <img src="tarjeta-nanso.jpg" alt="Nanso" class="tarjeta-estabilizacion" hidden onload="this.hidden=false; this.parentElement.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/nanso/tarjeta-nanso.jpg" alt="Nanso" class="tarjeta-estabilizacion" hidden onload="this.hidden=false;" onerror="this.hidden=true;">
         </figure>
         <div>
           <h3>Nanso</h3>
@@ -290,7 +550,7 @@ nav_current: como-estabilizar.html
 
       <article class="estabilizacion-card">
   <figure class="card-media">
-    <img src="tarjeta-susokukan.jpg" alt="Susokukan 1" class="tarjeta-estabilizacion" hidden onload="this.hidden=false; this.parentElement.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+    <img src="assets/images/estabilizacion/susokukan/tarjeta-susokukan.jpg" alt="Susokukan 1" class="tarjeta-estabilizacion" hidden onload="this.hidden=false;" onerror="this.hidden=true;">
   </figure>
   <div>
     <h3>Susokukan 1</h3>
@@ -299,16 +559,6 @@ nav_current: como-estabilizar.html
   <a class="button" href="susokukan-1.html">Comenzar</a>
 </article>
 
-      <article class="estabilizacion-card">
-        <figure class="card-media">
-          <img src="tarjeta-naikan.jpg" alt="Naikan" class="tarjeta-estabilizacion" hidden onload="this.hidden=false; this.parentElement.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
-        </figure>
-        <div>
-          <h3>Naikan</h3>
-          <p>Profundizar en el silencio, la contemplación y la mirada interior.</p>
-        </div>
-        <span class="estado-preparacion">En preparación</span>
-      </article>
     </div>
   </section>
 

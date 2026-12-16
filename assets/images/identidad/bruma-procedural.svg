@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320">
+  <defs>
+    <radialGradient id="fog">
+      <stop offset="0" stop-color="white" stop-opacity="0.85"/>
+      <stop offset="0.55" stop-color="white" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="uneven" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <mask id="fog-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="320">
+      <ellipse cx="400" cy="160" rx="340" ry="115" fill="url(#fog)" filter="url(#uneven)"/>
+    </mask>
+  </defs>
+  <rect width="800" height="320" fill="#f3f8fd" opacity="0.1" mask="url(#fog-mask)"/>
+</svg>

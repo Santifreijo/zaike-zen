@@ -1,7 +1,12 @@
 <header class="site-header">
   <div class="site-nav__container">
-    <a class="site-nav__brand" href="{{ '/' | relative_url }}" aria-label="Zaike Zen">
-      <img src="{{ '/Imagen-zaike-zen.jpg' | relative_url }}" alt="Zaike Zen - Zen laico">
+    <a class="site-nav__brand" href="{{ '/' | relative_url }}" aria-label="Zen Laico. La meditación en la vida diaria">
+      {% if page.visual_identity %}
+        <img class="site-nav__home-icon" src="{{ '/assets/images/identidad/favicon/favicon.png' | relative_url }}" alt="" aria-hidden="true">
+        <img class="site-nav__home-wordmark" src="{{ '/assets/images/identidad/logotipo-zen-laico-simplificado-sin-rama.png' | relative_url }}" alt="Zen Laico. La meditación en la vida diaria">
+      {% else %}
+        <img src="{{ '/assets/images/identidad/logotipo-zen-laico-azul.png' | relative_url }}" alt="Zen Laico. La meditación en la vida diaria">
+      {% endif %}
     </a>
 
     <nav class="site-nav__desktop" aria-label="Navegación principal">

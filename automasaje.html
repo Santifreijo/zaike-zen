@@ -2,12 +2,14 @@
 layout: null
 nav_section: estabilizacion
 nav_current: automasaje.html
+visual_identity: true
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include favicon.html %}
 
   <title>Automasaje | Zaike Zen</title>
   <meta name="description" content="Automasaje para preparar el cuerpo y la atención antes de la meditación en Zaike Zen.">
@@ -15,11 +17,18 @@ nav_current: automasaje.html
   <link rel="canonical" href="https://zaikezen.es/automasaje.html">
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practice-landscape.css' | relative_url }}">
   <style>
+    .automasaje-page {
+      --practice-background-desktop: url("{{ '/assets/images/paisajes/fondo-automasaje-desktop.webp' | relative_url }}");
+      --practice-background-mobile: url("{{ '/assets/images/paisajes/fondo-automasaje-mobile.webp' | relative_url }}");
+    }
+
     .hero {
       padding: 5rem 2rem;
     }
@@ -126,7 +135,7 @@ nav_current: automasaje.html
   </style>
 </head>
 
-<body>
+<body class="landscape-page practice-landscape automasaje-page">
 
 {% include site-navigation.html %}
 
@@ -141,7 +150,7 @@ nav_current: automasaje.html
     </div>
   </section>
 
-  <section class="section automasaje-texto">
+  <section class="section automasaje-texto practice-prose">
     <h2>Introducción</h2>
     <div class="pendiente-texto">
       <p>Es una ayuda para conectar con nuestro propio cuerpo preparándolo para la meditación y, al mismo tiempo, es un objeto de atención para la mente, ofreciéndole una alternativa a su discurso habitual. Cuando realizamos automasaje del cuerpo con nuestras propias manos, armonizamos el movimiento, la sensibilidad y la respiración en un solo foco de atención. Acción y efecto se integran en un mismo contexto dinámico haciendo que la atención quede anclada al ritmo de la respiración. Por supuesto, dista mucho de ser un proceso automático que se aprende y ejercita de forma rutinaria. La acción y el efecto se retroalimentan de tal manera que ajustamos la acción para conseguir el mejor efecto. Esto requiere de atención focalizada y mantenida. Si, además, armonizamos la respiración completamos tres focos de atención en un mismo proceso. Esto nos permite abstraernos del pensamiento discursivo habitual y abrir espacios de silencio en los que las sensaciones corporales evolucionan con su propio lenguaje. De esta forma, conseguimos recogernos en nuestro propio mundo durante un tiempo precioso.</p>
@@ -150,7 +159,7 @@ nav_current: automasaje.html
     </div>
   </section>
 
-  <section class="section automasaje-texto">
+  <section class="section automasaje-texto practice-prose">
     <h2>Técnica</h2>
     <div class="pendiente-texto">
       <div class="bloque-tecnica">
@@ -164,7 +173,7 @@ nav_current: automasaje.html
         <p>Comenzamos frotando cara y cabeza con las palmas de las manos, con movimientos sencillos como los que realizamos para asearnos. Empezamos con movimientos delicados, más como caricias, evitando sensaciones bruscas o desagradables. Buscamos el tacto y la presión adecuados y repetimos durante algunos segundos. Primero en la cara y después en el cuero cabelludo, elevando los codos de la forma que resulte más equilibrada. Movimientos lentos, sentidos, observados, integrando las sensaciones para obtener el efecto adecuado. Lo notaremos claramente a poco perseverantes que seamos, por su efecto benefactor.</p>
         <p>Posteriormente, golpeamos suavemente con las yemas de los dedos la frente y el cuero cabelludo, observando las sensaciones según la presión y el tacto ejercidos, y reajustando también la posición de los brazos, codos y manos. Cada persona conseguirá poco a poco la armonización que conduzca a los efectos adecuados, teniendo en cuenta siempre la suavidad, la delicadeza y el respeto por nuestro cuerpo. A continuación, ejercemos este masaje con las yemas de los dedos en la cara poniendo atención de suavizar todavía más la presión ejercida, evitando sensaciones desagradables y buscando sensaciones agradables.</p>
         <figure class="cartel-tecnica">
-          <img src="cartel-automasaje-cabeza-cara.jpg" alt="Cartel de automasaje para cabeza y cara" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/automasaje/cartel-automasaje-cabeza-cara-sin-sello.png" alt="Cartel de automasaje para cabeza y cara" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
           <figcaption class="cartel-tecnica-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
         </figure>
       </div>
@@ -173,7 +182,7 @@ nav_current: automasaje.html
         <h3>Hombros y brazos</h3>
         <p>Ahora, bajaremos el masaje a la zona que va del cuello a los hombros y, posteriormente, a los brazos hasta las manos, primero de un lado y después del otro. En esta ocasión, el golpeteo no lo daremos con las yemas de los dedos sino con la mano curvada en forma de cuenco. El ritmo y la presión de los golpes los iremos ajustando con la experiencia y los efectos observados, haciendo prevalecer siempre lo agradable y reconfortante. Según el tiempo y la paciencia podemos ser más o menos minuciosos, habitualmente se suele descender por la parte externa del brazo, girarlo, y ascender por la parte interna, una o dos veces.</p>
         <figure class="cartel-tecnica">
-          <img src="cartel-automasaje-hombros-brazos.jpg" alt="Cartel de automasaje para hombros y brazos" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/automasaje/cartel-automasaje-hombros-brazos-sin-sello.png" alt="Cartel de automasaje para hombros y brazos" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
           <figcaption class="cartel-tecnica-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
         </figure>
       </div>
@@ -182,7 +191,7 @@ nav_current: automasaje.html
         <h3>Pecho y costados</h3>
         <p>Después de subir del último brazo, continuamos golpeando suavemente con ambas manos en cuenco la zona pectoral y costal durante el tiempo necesario para abarcar la superficie de esta parte del cuerpo. Incluiremos los costados subiendo y bajando un par de veces. Mantenemos las sensaciones de la respiración tanden integrándolas con las que proviene de nuestras manos y las partes del cuerpo masajeadas.</p>
         <figure class="cartel-tecnica">
-          <img src="cartel-automasaje-pecho-costados.jpg" alt="Cartel de automasaje para pecho y costados" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/automasaje/cartel-automasaje-pecho-costados-sin-sello.png" alt="Cartel de automasaje para pecho y costados" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
           <figcaption class="cartel-tecnica-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
         </figure>
       </div>
@@ -192,7 +201,7 @@ nav_current: automasaje.html
         <p>A continuación, abrimos las manos y masajeamos la zona abdominal haciendo círculos con las manos juntas, hasta completar el masaje del abdomen procurando mantenernos durante un tiempo similar en cada parte del cuerpo.</p>
         <p>Para darnos masaje en la zona de la musculatura lumbar, flexionamos el tronco hacia adelante y llevamos las manos a la parte lumbar en forma de puño. Rotando los brazos hacia adentro, podremos acceder a la zona lumbar y golpearla con la zona que abarcan el pulgar y el índice de la mano del mismo lado y que, al juntarlos describen un círculo. Golpeteamos la zona lumbar mientras permanecemos inclinados hacia adelante ligeramente, durante un tiempo similar a las zonas anteriores, procurando no hacerse daño en ningún momento.</p>
         <figure class="cartel-tecnica">
-          <img src="cartel-automasaje-abdomen-lumbar.jpg" alt="Cartel de automasaje para abdomen y región lumbar" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/automasaje/cartel-automasaje-abdomen-lumbar-sin-sello.png" alt="Cartel de automasaje para abdomen y región lumbar" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
           <figcaption class="cartel-tecnica-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
         </figure>
       </div>
@@ -201,7 +210,7 @@ nav_current: automasaje.html
         <h3>Caderas, glúteos y piernas</h3>
         <p>Al acabar con la zona lumbar, nos enderezamos de nuevo hacia la vertical y golpeamos con las manos en forma de puño las caderas y la zona glútea. Posteriormente, bajamos con las manos en forma de cuenco golpeando la superficie externa de las piernas y subimos por la superficie interna. Volvemos a bajar golpeando por la superficie posterior y subimos por la superficie anterior hasta enderezarnos completamente, momento en el que cesamos el masaje y llevamos las manos al tanden para dar por concluido el automasaje.</p>
         <figure class="cartel-tecnica">
-          <img src="cartel-automasaje-caderas-gluteos-piernas.jpg" alt="Cartel de automasaje para caderas, glúteos y piernas" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
+          <img src="assets/images/estabilizacion/automasaje/cartel-automasaje-caderas-gluteos-piernas-sin-sello.png" alt="Cartel de automasaje para caderas, glúteos y piernas" hidden onload="this.hidden=false; this.nextElementSibling.hidden=true;" onerror="this.hidden=true;">
           <figcaption class="cartel-tecnica-placeholder"><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
         </figure>
       </div>
@@ -217,8 +226,8 @@ nav_current: automasaje.html
 
   <section class="section">
     <div class="video-placeholder">
-      <video controls preload="metadata" poster="cartel-video-automasaje.jpg">
-        <source src="video_automasaje.mp4" type="video/mp4">
+      <video controls preload="metadata" poster="assets/images/estabilizacion/automasaje/cartel-video-automasaje-sin-sello.png">
+        <source src="assets/video/video_automasaje.mp4" type="video/mp4">
       </video>
     </div>
   </section>

@@ -1,0 +1,162 @@
+.practice-landscape {
+  --text: #17251e;
+  --muted: #17251e;
+  --accent-dark: #294d37;
+  position: relative;
+  isolation: isolate;
+  background-image: none;
+}
+
+.practice-landscape::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #f3f0e8;
+  background-image:
+    linear-gradient(180deg, rgba(226, 236, 234, 0.05), rgba(244, 246, 238, 0.16) 400px, rgba(243, 240, 232, 0.22) 640px),
+    var(--practice-background-desktop);
+  background-position: center top, center center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%, cover;
+}
+
+.practice-landscape .site-header {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 85% 145% at 75% 0%, rgba(240, 244, 249, 0.98), rgba(230, 238, 246, 0.86) 42%, transparent 85%),
+    radial-gradient(ellipse 70% 150% at 15% 0%, rgba(243, 246, 250, 0.94), rgba(225, 235, 245, 0.62) 50%, transparent 88%),
+    linear-gradient(180deg, rgba(230, 237, 245, 0.96), rgba(230, 237, 245, 0.94) 70%, transparent);
+}
+
+.practice-landscape .site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -4rem;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 28%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 28%, transparent 100%);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(10px)) or (backdrop-filter: blur(10px))) {
+  .practice-landscape .site-header::before {
+    background: linear-gradient(180deg, rgba(238, 244, 250, 0.96) 55%, transparent);
+  }
+}
+
+.practice-landscape main,
+.practice-landscape footer {
+  overflow-x: clip;
+}
+
+.practice-landscape .hero,
+.practice-landscape footer,
+.practice-landscape .practice-prose .pendiente-texto {
+  background: transparent;
+}
+
+.practice-landscape .practice-prose .pendiente-texto {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.practice-landscape :is(.hero-content h1, .hero-content p, .practice-prose h2, .practice-prose h3, .practice-prose p, footer p) {
+  position: relative;
+  isolation: isolate;
+  color: #000;
+}
+
+.practice-landscape :is(.hero-content h1, .hero-content p, .practice-prose h2, .practice-prose h3) {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.practice-landscape :is(.hero-content h1, .hero-content p) {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.practice-landscape :is(.hero-content h1, .hero-content p, .practice-prose h2, .practice-prose h3, .practice-prose p, footer p)::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(249, 251, 253, 0.72);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent),
+    linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent),
+    linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+  mask-composite: intersect;
+}
+
+@supports not ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+  .practice-landscape :is(.hero-content h1, .hero-content p, .practice-prose h2, .practice-prose h3, .practice-prose p, footer p)::before {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+.practice-landscape :is(.cartel-tecnica, .video-placeholder) {
+  position: relative;
+  isolation: isolate;
+}
+
+.practice-landscape :is(.cartel-tecnica, .video-placeholder)::before {
+  content: "";
+  position: absolute;
+  inset: -2rem;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 35% 30%, rgba(244, 248, 251, 0.52), transparent 100%),
+    radial-gradient(ellipse 70% 45% at 65% 70%, rgba(234, 243, 248, 0.46), transparent 100%);
+}
+
+.practice-landscape .cartel-tecnica img {
+  box-shadow: none;
+}
+
+.practice-landscape .video-placeholder {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.practice-landscape .button {
+  padding: 0.95rem 1.3rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, 0.92);
+  color: #17251e;
+}
+
+.practice-landscape .button:hover {
+  background: rgba(255, 253, 248, 0.98);
+  color: #17251e;
+}
+
+.practice-landscape main a:focus-visible {
+  outline: 3px solid #284d3b;
+  outline-offset: 4px;
+}
+
+.practice-landscape footer p {
+  width: fit-content;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .practice-landscape::before {
+    background-image:
+      linear-gradient(180deg, rgba(226, 236, 234, 0.05), rgba(244, 246, 238, 0.16) 400px, rgba(243, 240, 232, 0.22) 640px),
+      var(--practice-background-mobile);
+  }
+}

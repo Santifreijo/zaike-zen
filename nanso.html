@@ -2,12 +2,14 @@
 layout: null
 nav_section: estabilizacion
 nav_current: nanso.html
+visual_identity: true
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include favicon.html %}
 
   <title>Nanso · La imaginación al servicio de la atención | Zaike Zen</title>
   <meta name="description" content="Práctica de Nanso que utiliza la respiración, la atención y la imaginación para recorrer progresivamente el cuerpo mediante una visualización de luz.">
@@ -15,11 +17,37 @@ nav_current: nanso.html
   <link rel="canonical" href="https://zaikezen.es/nanso.html">
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practice-landscape.css' | relative_url }}">
   <style>
+    .nanso-page {
+      --practice-background-desktop: url("{{ '/assets/images/paisajes/fondo-nanso-desktop.webp' | relative_url }}");
+      --practice-background-mobile: url("{{ '/assets/images/paisajes/fondo-nanso-mobile.webp' | relative_url }}");
+    }
+
+    .nanso-page .practice-text {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    @supports ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .nanso-page :is(.hero-content h1, .hero-content p, .practice-prose h2, .practice-prose p, footer p)::before {
+        inset: -1.6rem -2.25rem;
+        -webkit-mask-image:
+          linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent),
+          linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+        mask-image:
+          linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent),
+          linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+      }
+    }
+
     .nanso-cartel-wrapper {
       position: relative;
       width: min(100%, 800px);
@@ -50,6 +78,11 @@ nav_current: nanso.html
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       box-shadow: 0 8px 20px rgba(38, 49, 44, 0.04);
+    }
+
+    .nanso-page .nanso-expand-button {
+      background: rgba(255, 253, 248, 0.94);
+      color: #17251e;
     }
 
     .nanso-expand-button:hover,
@@ -183,6 +216,11 @@ nav_current: nanso.html
       box-shadow: 0 8px 20px rgba(38, 49, 44, 0.1);
     }
 
+    .nanso-page :is(.nanso-expand-button, .nanso-modal-close):focus-visible {
+      outline: 3px solid #284d3b;
+      outline-offset: 3px;
+    }
+
     .nanso-modal-content {
       width: min(100%, 1180px);
       margin: 0 auto;
@@ -194,12 +232,32 @@ nav_current: nanso.html
       padding: 0;
     }
 
+    .nanso-modal-content .nanso-cartel-stage {
+      width: 100%;
+    }
+
+    .nanso-modal-content .nanso-base-frame {
+      max-width: none;
+    }
+
+    @media (max-width: 600px) {
+      .nanso-page .nanso-modal-backdrop {
+        padding: 0.5rem;
+      }
+
+      .nanso-page .nanso-modal-panel {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 2.25rem 0.25rem 0.75rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
     }
   </style>
 </head>
 
-<body>
+<body class="landscape-page practice-landscape nanso-page">
 
 {% include site-navigation.html %}
 
@@ -211,7 +269,7 @@ nav_current: nanso.html
     </div>
   </section>
 
-  <section class="section practice-block" aria-labelledby="la-practica-titulo">
+  <section class="section practice-block practice-prose" aria-labelledby="la-practica-titulo">
     <h2 id="la-practica-titulo">La práctica</h2>
     <div class="practice-text">
       <p>La práctica continúa incrementando la concentración sobre nuestro cuerpo a través de la imaginación. El Nanso es una práctica muy antigua que se utilizaba para potenciar nuestra propia capacidad de restablecernos a través de ejercicio de la respiración, la atención y la imaginación. En este caso el Nanso, además de favorecer nuestro bienestar, nos permite seguir adentrándonos en la unión del cuerpo y de la mente, constituyéndose así como un paso esencial de la meditación a través de la mirada interior.</p>
@@ -222,19 +280,19 @@ nav_current: nanso.html
     </div>
   </section>
 
-  <section class="section nanso-section" aria-labelledby="recorrido-titulo">
+  <section class="section nanso-section practice-prose" aria-labelledby="recorrido-titulo">
     <h2 id="recorrido-titulo">Atención amorosa en el cuerpo</h2>
     <div class="nanso-cartel-wrapper" role="img" aria-label="Secuencia de Nanso: visualización de luz que recorre progresivamente el cuerpo desde la cabeza hasta los pies.">
       <div class="nanso-cartel-stage" data-nanso-cycle aria-hidden="true">
-        <img class="nanso-base-frame" src="cartel-nanso-base.png" alt="Cartel base de Nanso." onerror="this.style.display='none';">
-        <img class="nanso-frame is-visible is-base" src="cartel-nanso1.png" alt="Estado 1 del cartel de Nanso." onerror="this.style.display='none';">
-        <img class="nanso-frame" src="cartel-nanso2.png" alt="Estado 2 del cartel de Nanso." onerror="this.style.display='none';">
-        <img class="nanso-frame" src="cartel-nanso3.png" alt="Estado 3 del cartel de Nanso." onerror="this.style.display='none';">
-        <img class="nanso-frame" src="cartel-nanso4.png" alt="Estado 4 del cartel de Nanso." onerror="this.style.display='none';">
-        <img class="nanso-frame" src="cartel-nanso5.png" alt="Estado 5 del cartel de Nanso." onerror="this.style.display='none';">
-        <img class="nanso-frame" src="cartel-nanso6.png" alt="Estado 6 del cartel de Nanso." onerror="this.style.display='none';">
-        <img class="nanso-frame" src="cartel-nanso7.png" alt="Estado 7 del cartel de Nanso." onerror="this.style.display='none';">
-        <img class="nanso-frame" src="cartel-nanso8.png" alt="Estado 8 del cartel de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-base-frame" src="assets/images/estabilizacion/nanso/cartel-nanso-base.png" alt="Cartel base de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-frame is-visible is-base" src="assets/images/estabilizacion/nanso/cartel-nanso1.png" alt="Estado 1 del cartel de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso2.png" alt="Estado 2 del cartel de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso3.png" alt="Estado 3 del cartel de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso4.png" alt="Estado 4 del cartel de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso5.png" alt="Estado 5 del cartel de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso6.png" alt="Estado 6 del cartel de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso7.png" alt="Estado 7 del cartel de Nanso." onerror="this.style.display='none';">
+        <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso8.png" alt="Estado 8 del cartel de Nanso." onerror="this.style.display='none';">
       </div>
     </div>
     <div class="nanso-expand-control">
@@ -250,15 +308,15 @@ nav_current: nanso.html
         <h2 id="nanso-modal-title" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;">Cartel ampliado de Nanso</h2>
         <div class="nanso-cartel-wrapper" role="img" aria-label="Secuencia ampliada de Nanso: visualización de luz que recorre progresivamente el cuerpo desde la cabeza hasta los pies.">
           <div class="nanso-cartel-stage" data-nanso-cycle aria-hidden="true">
-            <img class="nanso-base-frame" src="cartel-nanso-base.png" alt="Cartel base de Nanso." onerror="this.style.display='none';">
-            <img class="nanso-frame is-visible is-base" src="cartel-nanso1.png" alt="Estado 1 del cartel de Nanso." onerror="this.style.display='none';">
-            <img class="nanso-frame" src="cartel-nanso2.png" alt="Estado 2 del cartel de Nanso." onerror="this.style.display='none';">
-            <img class="nanso-frame" src="cartel-nanso3.png" alt="Estado 3 del cartel de Nanso." onerror="this.style.display='none';">
-            <img class="nanso-frame" src="cartel-nanso4.png" alt="Estado 4 del cartel de Nanso." onerror="this.style.display='none';">
-            <img class="nanso-frame" src="cartel-nanso5.png" alt="Estado 5 del cartel de Nanso." onerror="this.style.display='none';">
-            <img class="nanso-frame" src="cartel-nanso6.png" alt="Estado 6 del cartel de Nanso." onerror="this.style.display='none';">
-            <img class="nanso-frame" src="cartel-nanso7.png" alt="Estado 7 del cartel de Nanso." onerror="this.style.display='none';">
-            <img class="nanso-frame" src="cartel-nanso8.png" alt="Estado 8 del cartel de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-base-frame" src="assets/images/estabilizacion/nanso/cartel-nanso-base.png" alt="Cartel base de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-frame is-visible is-base" src="assets/images/estabilizacion/nanso/cartel-nanso1.png" alt="Estado 1 del cartel de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso2.png" alt="Estado 2 del cartel de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso3.png" alt="Estado 3 del cartel de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso4.png" alt="Estado 4 del cartel de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso5.png" alt="Estado 5 del cartel de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso6.png" alt="Estado 6 del cartel de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso7.png" alt="Estado 7 del cartel de Nanso." onerror="this.style.display='none';">
+            <img class="nanso-frame" src="assets/images/estabilizacion/nanso/cartel-nanso8.png" alt="Estado 8 del cartel de Nanso." onerror="this.style.display='none';">
           </div>
         </div>
         <div class="nanso-expand-control">
@@ -268,12 +326,12 @@ nav_current: nanso.html
     </div>
   </div>
 
-  <section class="section" aria-labelledby="practica-guiada-titulo">
+  <section class="section practice-prose" aria-labelledby="practica-guiada-titulo">
     <h2 id="practica-guiada-titulo">Práctica guiada</h2>
     <div class="audio-block">
       <p>Puedes utilizar este audio para acompañar la práctica de Nanso.</p>
       <audio controls preload="metadata">
-        <source src="audio-nanso.mp3" type="audio/mpeg">
+        <source src="assets/audio/audio-nanso.mp3" type="audio/mpeg">
         Tu navegador no admite el elemento de audio.
       </audio>
     </div>

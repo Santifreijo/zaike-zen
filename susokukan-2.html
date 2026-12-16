@@ -1,0 +1,396 @@
+---
+layout: null
+nav_section: profundizacion
+nav_current: susokukan-2.html
+visual_identity: true
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include favicon.html %}
+  <title>Susokukan 2 · Respirar con todo el cuerpo | Zaike Zen</title>
+  <link rel="canonical" href="https://zaikezen.es/susokukan-2.html">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practice-landscape.css' | relative_url }}">
+  <style>
+    .susokukan-2-page {
+      --practice-background-desktop: url("{{ '/assets/images/paisajes/fondo-susokukan-desktop.webp' | relative_url }}");
+      --practice-background-mobile: url("{{ '/assets/images/paisajes/fondo-susokukan-mobile.webp' | relative_url }}");
+    }
+
+    .susokukan-2-page .visually-hidden,
+    .susokukan-2-page .practice-prose h2.visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .susokukan-2-page .practice-text {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .susokukan-2-poster {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .susokukan-2-poster img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .susokukan-2-animation-slots {
+      position: absolute;
+      inset: 21% 3.5% 12%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2%;
+      pointer-events: none;
+    }
+
+    .susokukan-2-flow {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .susokukan-2-poster.is-motion-enabled .susokukan-2-flow {
+      visibility: visible;
+    }
+
+    .susokukan-2-expand {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    [data-susokukan-2-pause][hidden] {
+      display: none;
+    }
+
+    .susokukan-2-dialog {
+      width: min(96vw, 1500px);
+      height: min(90vh, 1080px);
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: #f7f4ed;
+    }
+
+    .susokukan-2-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .susokukan-2-dialog::backdrop {
+      background: rgba(20, 25, 23, 0.75);
+    }
+
+    .susokukan-2-dialog-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem;
+      color: #17251e;
+    }
+
+    .susokukan-2-dialog-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
+
+    .susokukan-2-dialog .susokukan-2-poster {
+      width: max(100%, 1000px);
+    }
+
+    .susokukan-2-dialog button:focus-visible {
+      outline: 3px solid #284d3b;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body class="landscape-page practice-landscape susokukan-2-page">
+  {% include site-navigation.html %}
+  <main>
+    <h1 class="visually-hidden">Susokukan 2</h1>
+
+    <section class="section practice-prose" aria-label="Cartel de Susokukan 2">
+      <div id="susokukan-2-poster-home">
+        <div class="susokukan-2-poster" id="susokukan-2-poster">
+          <img src="{{ '/assets/images/profundizacion/cartel-susokukan-2-transparente.png' | relative_url }}"
+               alt="Susokukan 2: tres recorridos respiratorios, Tierra–Tierra, Tierra–Todo el cuerpo y Todo el cuerpo–Todo el cuerpo.">
+          <svg class="susokukan-2-flow" viewBox="0 0 1536 1024" aria-hidden="true">
+            <defs>
+              <radialGradient id="susokukan-2-inhale-glow">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset=".35" stop-color="#b9edff"/>
+                <stop offset="1" stop-color="#36aaff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="susokukan-2-exhale-glow">
+                <stop offset="0" stop-color="#102f89"/>
+                <stop offset=".35" stop-color="#2769dc"/>
+                <stop offset="1" stop-color="#123eae" stop-opacity="0"/>
+              </radialGradient>
+              <path id="susokukan-2-inhale-left" d="M 146 731 C 151 728 159 726 153 723 C 147 721 131 722 132 719 C 133 716 160 716 162 713 C 163 709 130 709 130 712 C 130 715 158 715 160 712 C 160 709 147 706 147 698 L 147 632 C 147 590 157 555 179 508"/>
+              <path id="susokukan-2-inhale-right" d="M 212 731 C 217 728 225 726 219 723 C 213 721 197 722 198 719 C 199 716 226 716 228 713 C 229 709 196 709 196 712 C 196 715 224 715 226 712 C 226 709 212 706 212 698 L 212 632 C 212 590 202 555 179 508"/>
+              <path id="susokukan-2-exhale" d="M 400 506 L 400 521 C 401 524 413 524 413 529 C 413 534 385 535 385 542 C 385 548 422 550 422 555 C 422 562 377 565 377 574 C 377 582 430 583 430 592 C 430 601 372 603 372 613 C 372 622 430 623 430 632 C 430 642 370 644 371 651 C 372 662 430 661 430 669 C 429 679 370 681 372 690 C 373 699 425 699 425 705 C 425 713 400 713 400 720 L 400 730"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 L 872 385"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 C 861 466 839 430 815 404"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 C 883 466 905 430 929 404"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 C 851 491 820 470 797 456"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 C 893 491 924 470 947 456"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 C 848 518 817 541 799 559"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 C 896 518 927 541 945 559"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 C 846 533 837 588 838 630 C 838 664 840 695 839 721"/>
+              <path class="susokukan-2-second-exhale-path" d="M 872 507 C 898 533 907 588 906 630 C 906 664 904 695 905 721"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1130 302 C 1111 302 1096 318 1096 341 C 1095 360 1100 373 1108 380 C 1100 410 1105 443 1120 477 L 1130 507"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1096 341 C 1095 360 1100 373 1108 380 C 1100 410 1105 443 1120 477 L 1130 507"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1163 341 C 1164 360 1159 373 1152 380 C 1160 410 1155 443 1140 477 L 1130 507"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1073 402 C 1058 427 1061 453 1074 469 C 1085 483 1107 495 1130 507"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1186 402 C 1201 427 1198 453 1185 469 C 1174 483 1152 495 1130 507"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1057 555 C 1075 541 1102 520 1130 507"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1201 555 C 1183 541 1157 520 1130 507"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1098 711 C 1099 674 1084 631 1095 594 C 1101 564 1114 534 1130 507"/>
+              <path class="susokukan-2-third-inhale-path" d="M 1164 711 C 1163 674 1178 631 1167 594 C 1161 564 1146 534 1130 507"/>
+            </defs>
+            <circle class="susokukan-2-flow-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-flow-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-flow-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <g transform="translate(471 0)">
+              <circle class="susokukan-2-second-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-second-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            </g>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-second-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <circle class="susokukan-2-third-inhale" r="21" fill="url(#susokukan-2-inhale-glow)" opacity="0"/>
+            <g transform="translate(240 0)">
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+              <circle class="susokukan-2-third-exhale" r="21" fill="url(#susokukan-2-exhale-glow)" opacity="0"/>
+            </g>
+          </svg>
+          <div class="susokukan-2-animation-slots" aria-hidden="true">
+            <div data-respiracion="tierra-tierra"></div>
+            <div data-respiracion="tierra-todo-el-cuerpo"></div>
+            <div data-respiracion="todo-el-cuerpo"></div>
+          </div>
+        </div>
+      </div>
+      <div class="susokukan-2-expand">
+        <a class="button" id="susokukan-2-open"
+           href="{{ '/assets/images/profundizacion/cartel-susokukan-2-transparente.png' | relative_url }}"
+           target="_blank" rel="noopener">Ampliar cartel</a>
+        <button class="button" type="button" data-susokukan-2-pause hidden>Pausar animación</button>
+      </div>
+    </section>
+
+    <section id="susokukan-2-texto" class="section practice-block practice-prose" aria-labelledby="tipos-respiracion-titulo">
+      <h2 id="tipos-respiracion-titulo" class="visually-hidden">Tipos de respiración</h2>
+      <div class="practice-text">
+        <h3>1. Respiración tierra-tierra</h3>
+        <p>Entra el aire por las plantas de los pies con la inhalación hasta el tanden y, durante la exhalación, dirigimos el aire haciendo una espiral desde el tanden hasta el centro de la tierra. Durante la exhalación contamos sucesivamente hasta completar una o varias series de 10 respiraciones.</p>
+
+        <h3>2. Respiración tierra-todo el cuerpo</h3>
+        <p>Entra el aire por las plantas de los pies con la inhalación hasta el tanden y, durante la exhalación, dirigimos el aire desde el tanden a todo el cuerpo, saliendo por los poros de la piel. Durante la exhalación contamos sucesivamente hasta completar una o varias series de 10 respiraciones.</p>
+
+        <h3>3. Respiración todo el cuerpo-todo el cuerpo</h3>
+        <p>El aire entra con la inhalación por los poros de la piel de todo el cuerpo hasta el tanden. Y durante la exhalación, el aire sale desde el tanden por los poros de la piel de todo el cuerpo. La sensación sería parecida a como si durante la inhalación se concentrase el tanden y durante la exhalación se expandiese el tanden. Durante la exhalación contamos sucesivamente hasta completar una o varias series de 10 respiraciones.</p>
+
+        <p>Susokukan ayuda mucho al practicante a entrenar su atención. Además, permitirá ejercitar la paciencia y la autoobservación y le invitará a distanciarse de anhelar objetivos y perseguir logros. Susokukan enseña a que la práctica sea nuestro camino y a ensanchar poco a poco los espacios de nuestra mente, perseverando sin motivación aparente mientras aprendemos a confiar en las propias fuerzas.</p>
+
+        <p><strong>Nota aclaratoria:</strong> Los recorridos del aire descritos constituyen ejercicios de visualización y atención, no recorridos fisiológicos del aire.</p>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <a class="button" href="{{ '/naikan.html' | relative_url }}">Naikan — Mirada interior</a>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Zaike Zen</p>
+  </footer>
+
+  <dialog class="susokukan-2-dialog" id="susokukan-2-dialog" aria-label="Cartel ampliado de Susokukan 2">
+    <div class="susokukan-2-dialog-controls">
+      <span>Desliza para ver el cartel completo</span>
+      <button class="button" type="button" data-susokukan-2-pause hidden>Pausar animación</button>
+      <button class="button" type="button" id="susokukan-2-close">Cerrar cartel</button>
+    </div>
+    <div class="susokukan-2-dialog-scroll" role="region" aria-label="Cartel ampliado desplazable" tabindex="0"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const open = document.getElementById('susokukan-2-open');
+      const close = document.getElementById('susokukan-2-close');
+      const dialog = document.getElementById('susokukan-2-dialog');
+      const poster = document.getElementById('susokukan-2-poster');
+      const home = document.getElementById('susokukan-2-poster-home');
+      const enlarged = dialog.querySelector('.susokukan-2-dialog-scroll');
+      const pauseButtons = document.querySelectorAll('[data-susokukan-2-pause]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const inhalePaths = [
+        document.getElementById('susokukan-2-inhale-left'),
+        document.getElementById('susokukan-2-inhale-right')
+      ];
+      const exhalePath = document.getElementById('susokukan-2-exhale');
+      const inhaleLights = poster.querySelectorAll('.susokukan-2-flow-inhale');
+      const exhaleLight = poster.querySelector('.susokukan-2-flow-exhale');
+      const secondInhaleLights = poster.querySelectorAll('.susokukan-2-second-inhale');
+      const secondExhalePaths = poster.querySelectorAll('.susokukan-2-second-exhale-path');
+      const secondExhaleLights = poster.querySelectorAll('.susokukan-2-second-exhale');
+      const thirdInhalePaths = poster.querySelectorAll('.susokukan-2-third-inhale-path');
+      const thirdInhaleLights = poster.querySelectorAll('.susokukan-2-third-inhale');
+      const thirdExhaleLights = poster.querySelectorAll('.susokukan-2-third-exhale');
+      const breaths = [
+        { inhaleLights, inhalePaths, exhaleLights: [exhaleLight], exhalePaths: [exhalePath] },
+        { inhaleLights: secondInhaleLights, inhalePaths, exhaleLights: secondExhaleLights, exhalePaths: secondExhalePaths },
+        { inhaleLights: thirdInhaleLights, inhalePaths: thirdInhalePaths, exhaleLights: thirdExhaleLights, exhalePaths: thirdInhalePaths, reverseExhale: true }
+      ];
+      const duration = 9000;
+      const interval = 1000;
+      const segmentDuration = duration + interval;
+      const cycleDuration = segmentDuration * breaths.length;
+      let elapsed = 0;
+      let startedAt = 0;
+      let frame = null;
+      let paused = false;
+
+      const moveLight = (light, path, progress, reverse = false) => {
+        const eased = progress * progress * (3 - 2 * progress);
+        const point = path.getPointAtLength(path.getTotalLength() * (reverse ? 1 - eased : eased));
+        light.setAttribute('cx', point.x);
+        light.setAttribute('cy', point.y);
+        light.setAttribute('opacity', Math.min(1, progress / 0.08, (1 - progress) / 0.08));
+      };
+
+      const animate = (now) => {
+        const cycleTime = (elapsed + now - startedAt) % cycleDuration;
+        const activeIndex = Math.floor(cycleTime / segmentDuration);
+        const phase = (cycleTime % segmentDuration) / duration;
+        breaths.forEach((breath, breathIndex) => {
+          if (breathIndex === activeIndex && phase < 0.46) {
+            breath.inhaleLights.forEach((light, index) => moveLight(light, breath.inhalePaths[index], phase / 0.46));
+          } else {
+            breath.inhaleLights.forEach((light) => light.setAttribute('opacity', '0'));
+          }
+          if (breathIndex === activeIndex && phase >= 0.5 && phase < 0.96) {
+            breath.exhaleLights.forEach((light, index) => moveLight(light, breath.exhalePaths[index], (phase - 0.5) / 0.46, breath.reverseExhale));
+          } else {
+            breath.exhaleLights.forEach((light) => light.setAttribute('opacity', '0'));
+          }
+        });
+        frame = requestAnimationFrame(animate);
+      };
+
+      const stopAnimation = () => {
+        if (frame === null) return;
+        elapsed = (elapsed + performance.now() - startedAt) % cycleDuration;
+        cancelAnimationFrame(frame);
+        frame = null;
+      };
+
+      const updateAnimation = () => {
+        const enabled = !reducedMotion.matches;
+        poster.classList.toggle('is-motion-enabled', enabled);
+        pauseButtons.forEach((button) => {
+          button.hidden = !enabled;
+          button.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+        });
+        if (!enabled || paused || document.hidden) {
+          stopAnimation();
+        } else if (frame === null) {
+          startedAt = performance.now();
+          frame = requestAnimationFrame(animate);
+        }
+      };
+
+      pauseButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          paused = !paused;
+          updateAnimation();
+        });
+      });
+      reducedMotion.addEventListener('change', updateAnimation);
+      document.addEventListener('visibilitychange', updateAnimation);
+      updateAnimation();
+
+      if (typeof dialog.showModal !== 'function') return;
+
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.setAttribute('aria-controls', dialog.id);
+      open.setAttribute('aria-expanded', 'false');
+
+      open.addEventListener('click', (event) => {
+        event.preventDefault();
+        enlarged.appendChild(poster);
+        dialog.showModal();
+        enlarged.scrollLeft = 0;
+        enlarged.scrollTop = 0;
+        open.setAttribute('aria-expanded', 'true');
+        close.focus();
+      });
+
+      close.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+      dialog.addEventListener('close', () => {
+        home.appendChild(poster);
+        open.setAttribute('aria-expanded', 'false');
+        open.focus();
+      });
+    })();
+  </script>
+  <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
+</body>
+</html>

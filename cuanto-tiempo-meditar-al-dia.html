@@ -2,12 +2,14 @@
 layout: null
 nav_section: empezar
 nav_current: cuanto-tiempo-meditar-al-dia.html
+visual_identity: true
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {% include favicon.html %}
 
   <title>Cuánto tiempo meditar al día | Zaike Zen</title>
   <meta name="description" content="Descubre cuánto tiempo meditar al día si estás empezando. Guía clara sobre duración, frecuencia y evolución de la práctica de la meditación." />
@@ -18,6 +20,8 @@ nav_current: cuanto-tiempo-meditar-al-dia.html
 
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practice-landscape.css' | relative_url }}">
   <style>
     :root {
       --surface: rgba(255, 253, 248, 0.86);
@@ -65,25 +69,99 @@ nav_current: cuanto-tiempo-meditar-al-dia.html
       box-shadow: 0 10px 24px rgba(38, 49, 44, 0.05);
     }
 
+    .tiempo-page {
+      --practice-background-desktop: url("{{ '/assets/images/paisajes/fondo-cuanto-tiempo-meditar-desktop.webp' | relative_url }}");
+      --practice-background-mobile: url("{{ '/assets/images/paisajes/fondo-cuanto-tiempo-meditar-mobile.webp' | relative_url }}");
+    }
+
+    .tiempo-page .hero .container::before,
+    .tiempo-page .article-card .block::before {
+      content: none;
+    }
+
+    .tiempo-page .article-card {
+      margin: 1.5rem auto 4rem;
+    }
+
+    .tiempo-page .hero .container > img {
+      display: block;
+      width: 100%;
+      max-width: 34rem;
+      height: auto;
+      margin: 1.5rem auto;
+      border-radius: 20px;
+    }
+
+    .tiempo-page .eyebrow {
+      color: #17251e;
+      background: rgba(255, 253, 248, 0.94);
+    }
+
+    .tiempo-page .article-card .quote {
+      position: relative;
+      isolation: isolate;
+      color: #000;
+      background: transparent;
+    }
+
+    .tiempo-page .article-card .quote::before {
+      content: "";
+      position: absolute;
+      inset: -1.6rem -2.25rem;
+      z-index: -1;
+      pointer-events: none;
+      background: rgba(249, 251, 253, 0.72);
+    }
+
+    @supports ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .tiempo-page :is(.hero-content h1, .hero-content p, .practice-prose h2, .practice-prose p, .quote, footer p)::before {
+        inset: -1.6rem -2.25rem;
+        -webkit-mask-image:
+          linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent),
+          linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+        mask-image:
+          linear-gradient(to right, transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent),
+          linear-gradient(to bottom, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+    }
+
+    .tiempo-page .btn {
+      border-color: var(--line);
+      background: rgba(255, 253, 248, 0.94);
+      color: #17251e;
+    }
+
+    @media (max-width: 640px) {
+      .tiempo-page .article-card {
+        padding: 1.5rem 0.5rem;
+      }
+
+      .tiempo-page .article-card .block {
+        padding: 1.25rem 0.75rem;
+      }
+    }
+
   </style>
 </head>
 
-<body>
+<body class="landscape-page practice-landscape tiempo-page">
   {% include site-navigation.html %}
 
   <main>
     <section class="hero">
-      <div class="container">
+      <div class="container hero-content practice-prose">
         <div class="eyebrow">Práctica diaria</div>
         <h1>Cuánto tiempo meditar al día</h1>
-       <img src="reloj-de-arena.jpg" alt="Reloj de arena con un paisaje zen que simboliza el paso del tiempo" style="width:100%; height:auto; border-radius:20px; margin:1.5rem 0;">
+       <img src="assets/images/iniciacion/reloj-de-arena.jpg" alt="Reloj de arena con un paisaje zen que simboliza el paso del tiempo">
         <p>
           Si te preguntas cuánto tiempo meditar al día, la respuesta es más sencilla de lo que parece: no se trata solo de la duración, sino de crear una práctica posible, honesta y constante.
         </p>
       </div>
     </section>
 
-    <article class="container article-card">
+    <article class="container article-card practice-prose">
       <section class="block">
         <h2>Empezar con poco tiempo</h2>
         <p>
