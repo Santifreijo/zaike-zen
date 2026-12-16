@@ -136,6 +136,7 @@ main > .automasaje-texto:nth-of-type(3) + .section {
 }
 
 .cartel-tecnica {
+  position: relative;
   width: 100%;
   max-width: 1200px;
   margin: 2.4rem auto 3rem;
@@ -152,8 +153,11 @@ main > .automasaje-texto:nth-of-type(3) + .section {
 }
 
 .cartel-tecnica-placeholder {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
   width: 100%;
-  min-height: 360px;
+  height: 100%;
   display: grid;
   place-items: center;
   gap: 0.55rem;
@@ -241,10 +245,6 @@ footer {
 @media (max-width: 900px) {
   .practice-text {
     padding: 1.25rem 1.2rem;
-  }
-
-  .cartel-tecnica-placeholder {
-    min-height: 220px;
   }
 }
 

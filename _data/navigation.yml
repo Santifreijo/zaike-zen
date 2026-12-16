@@ -29,7 +29,7 @@ sections:
       - label: "Atención"
         href: "/#atencion"
   - id: camino
-    label: "El Camino del Practicante"
+    label: "El camino de la práctica"
     href: "/camino-del-practicante.html"
     file: "camino-del-practicante.html"
   - id: estabilizacion

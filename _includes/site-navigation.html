@@ -2,10 +2,10 @@
   <div class="site-nav__container">
     <a class="site-nav__brand" href="{{ '/' | relative_url }}" aria-label="Zen Laico. La meditación en la vida diaria">
       {% if page.visual_identity %}
-        <img class="site-nav__home-icon" src="{{ '/assets/images/identidad/favicon/favicon.png' | relative_url }}" alt="" aria-hidden="true">
-        <img class="site-nav__home-wordmark" src="{{ '/assets/images/identidad/logotipo-zen-laico-simplificado-sin-rama.png' | relative_url }}" alt="Zen Laico. La meditación en la vida diaria">
+        <img class="site-nav__home-icon" src="{{ '/assets/images/identidad/favicon/favicon.png' | relative_url }}" alt="" aria-hidden="true" width="96" height="96">
+        <img class="site-nav__home-wordmark" src="{{ '/assets/images/identidad/logotipo-zen-laico-simplificado-sin-rama.png' | relative_url }}" alt="Zen Laico. La meditación en la vida diaria" width="2170" height="725" fetchpriority="high">
       {% else %}
-        <img src="{{ '/assets/images/identidad/logotipo-zen-laico-azul.png' | relative_url }}" alt="Zen Laico. La meditación en la vida diaria">
+        <img src="{{ '/assets/images/identidad/logotipo-zen-laico-azul.png' | relative_url }}" alt="Zen Laico. La meditación en la vida diaria" width="2172" height="724" fetchpriority="high">
       {% endif %}
     </a>
 

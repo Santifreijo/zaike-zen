@@ -1,6 +1,9 @@
-# Pendientes de la auditoría CT.5.8
+# Pendientes tras la optimización CT.6
 
-## CT.6 — Multimedia
+No se han identificado incidencias críticas en las comprobaciones selectivas
+de CT.6; esta conclusión no sustituye una auditoría global.
+
+## Multimedia — pendientes importantes
 
 - Revisar los fundidos de Nanso: la secuencia utiliza el índice 8, aunque
   dispone de ocho fotogramas animados, indexados del 0 al 7.
@@ -11,7 +14,7 @@
 - Incorporar los audios de Susokukan 2 y Naikan cuando estén disponibles:
   son pendientes programados, no errores de la auditoría.
 
-## CT.7 — Accesibilidad
+## CT.7 — Accesibilidad: pendientes importantes
 
 - Revisar y corregir el contraste del texto de Naikan sobre el paisaje en
   escritorio, tableta y móvil.
@@ -20,7 +23,14 @@
 - Dar nombres accesibles a los reproductores de Hogenchaku, Nanso y
   Susokukan 1, y a los vídeos de Automasaje y Meditación en movimiento.
 - Evaluar y proporcionar las alternativas accesibles que correspondan a los
-  vídeos, coordinando la revisión de sus contenidos con CT.6.
+  vídeos, coordinando la revisión de sus contenidos y posibles sellos.
+
+## Mejoras futuras
+
+- Medir el rendimiento y la política de caché en el alojamiento real; las
+  mediciones locales sin caché no representan necesariamente la producción.
+- Evaluar futuras conversiones multimedia solo con pruebas perceptuales y
+  conservando los originales; no se han recodificado audios ni vídeos en CT.6.
 
 La ampliación del cartel del Boyero mantiene la copia sin sello por decisión
 expresa del autor. El original se conserva como recurso patrimonial; esta

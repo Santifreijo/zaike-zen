@@ -90,6 +90,14 @@ visual_identity: true
       height: auto;
       margin: 1.5rem auto;
       border-radius: 20px;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 25%, #000 90%, transparent),
+        linear-gradient(to bottom, transparent, #000 9%, #000 92%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 25%, #000 90%, transparent),
+        linear-gradient(to bottom, transparent, #000 9%, #000 92%, transparent);
+      mask-composite: intersect;
     }
 
     .tiempo-page .eyebrow {
