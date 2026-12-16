@@ -3,6 +3,8 @@ layout: null
 nav_section: estabilizacion
 nav_current: susokukan-1.html
 visual_identity: true
+seo_title: "Respiración consciente: Susokukan 1 | Zen Laico"
+seo_description: "Explora Susokukan 1: cuatro prácticas de respiración consciente y conteo para entrenar y estabilizar la atención."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,10 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
 
-  <title>Susokukan 1 · Contar las respiraciones | Zaike Zen</title>
-<meta name="description" content="Práctica de Susokukan 1 para estabilizar la atención mediante diferentes tipos de respiración y el conteo progresivo de las respiraciones.">
-
-<link rel="canonical" href="https://zaikezen.es/susokukan-1.html">
+  {% include seo.html %}
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -904,7 +903,7 @@ box-shadow:
 
 {% include site-navigation.html %}
 
-<main>
+<main id="contenido-principal" tabindex="-1">
   <section class="hero" aria-labelledby="susokukan-titulo">
     <div class="hero-content">
       <h1 id="susokukan-titulo">Susokukan 1</h1>
@@ -917,7 +916,7 @@ box-shadow:
     <div class="practice-text">
       <p>Nuestra postura está ya estable y equilibrada, el cuerpo suelto y relajado, sentimos la unión de cuerpo y mente, y nos abrimos poco a poco, más y más, a la meditación. La práctica continúa con el ejercicio de los diferentes tipos de respiraciones. Como ya se ha comentado, la respiración es uno de los pilares de la meditación y, en este momento, adquiere mayor detenimiento. Hay muchos tipos de respiraciones involucradas en la práctica de la meditación.</p>
 
-      <p>Estos tipos de respiración parten de la respiración tanden, ya explicada, y la complementan con diferentes formas de llevar la atención hacia distintas partes del cuerpo como si sintiésemos el flujo del aire que lo recorre. Esto nos permitirá estabilizar todavía más la atención en las sensaciones corporales y, al mismo tiempo, observar los efectos de la respiración tanto en nuestro cuerpo como en nuestra mente.</p>
+      <p>Estos tipos de respiración parten de la <a class="context-link" href="/#respiracion-tanden">respiración tanden</a>, ya explicada, y la complementan con diferentes formas de llevar la atención hacia distintas partes del cuerpo como si sintiésemos el flujo del aire que lo recorre. Esto nos permitirá estabilizar todavía más la atención en las sensaciones corporales y, al mismo tiempo, observar los efectos de la respiración tanto en nuestro cuerpo como en nuestra mente.</p>
 
       <p>La propuesta que se muestra a continuación es una síntesis que sirve de base al practicante para introducirse en diferentes tipos de respiración y que puede ser modificada por el maestro acompañante según el momento y la persona que practica.</p>
 
@@ -954,7 +953,6 @@ src="assets/images/estabilizacion/susokukan/cartel-susokukan-1-base.png"
 <div class="susokukan-halo-4b" aria-hidden="true"></div>
 <div class="susokukan-espiral-4" aria-hidden="true"></div>
 </div>
-    </div>
     <div class="susokukan-expand-control">
       <button
         class="susokukan-expand-button"
@@ -968,7 +966,7 @@ src="assets/images/estabilizacion/susokukan/cartel-susokukan-1-base.png"
         <div class="susokukan-audios">
       <div class="audio-block">
         <h3>1. Cabeza → Tanden</h3>
-        <audio controls preload="none">
+        <audio controls preload="none" aria-label="Respiración cabeza a tanden">
          <source src="assets/audio/susokukan-1-cabeza-tanden.mp3" type="audio/mpeg">
           Tu navegador no admite la reproducción de audio.
         </audio>
@@ -976,7 +974,7 @@ src="assets/images/estabilizacion/susokukan/cartel-susokukan-1-base.png"
 
       <div class="audio-block">
         <h3>2. Tanden → Pies</h3>
-        <audio controls preload="none">
+        <audio controls preload="none" aria-label="Respiración tanden a pies">
           <source src="assets/audio/susokukan-1-tanden-pies.mp3" type="audio/mpeg">
           Tu navegador no admite la reproducción de audio.
         </audio>
@@ -984,7 +982,7 @@ src="assets/images/estabilizacion/susokukan/cartel-susokukan-1-base.png"
 
       <div class="audio-block">
         <h3>3. Pies → Tierra</h3>
-        <audio controls preload="none">
+        <audio controls preload="none" aria-label="Respiración pies a tierra">
           <source src="assets/audio/susokukan-1-pies-tierra.mp3" type="audio/mpeg">
           Tu navegador no admite la reproducción de audio.
         </audio>
@@ -992,7 +990,7 @@ src="assets/images/estabilizacion/susokukan/cartel-susokukan-1-base.png"
 
       <div class="audio-block">
         <h3>4. Pies → Tierra en espiral</h3>
-        <audio controls preload="none">
+        <audio controls preload="none" aria-label="Respiración pies a tierra en espiral">
          <source src="assets/audio/susokukan-1-pies-tierra-en-espiral.mp3" type="audio/mpeg">
           Tu navegador no admite la reproducción de audio.
         </audio>

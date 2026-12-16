@@ -3,6 +3,8 @@ layout: null
 nav_section: profundizacion
 nav_current: susokukan-2.html
 visual_identity: true
+seo_title: "Susokukan 2: respiración consciente avanzada | Zen Laico"
+seo_description: "Profundiza en la respiración consciente con Susokukan 2 y sus tres visualizaciones de atención entre el cuerpo, el tanden y la tierra."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -10,8 +12,9 @@ visual_identity: true
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
-  <title>Susokukan 2 · Respirar con todo el cuerpo | Zaike Zen</title>
-  <link rel="canonical" href="https://zaikezen.es/susokukan-2.html">
+  {% include seo.html %}
+  <script data-goatcounter="https://zaikezen.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
@@ -136,7 +139,7 @@ visual_identity: true
 </head>
 <body class="landscape-page practice-landscape susokukan-2-page">
   {% include site-navigation.html %}
-  <main>
+  <main id="contenido-principal" tabindex="-1">
     <h1 class="visually-hidden">Susokukan 2</h1>
 
     <section class="section practice-prose" aria-label="Cartel de Susokukan 2">

@@ -3,6 +3,8 @@ layout: null
 nav_section: estabilizacion
 nav_current: meditacion-movimiento.html
 visual_identity: true
+seo_title: "Meditación en movimiento | Zen Laico"
+seo_description: "Practica meditación en movimiento con ejercicios que integran respiración, atención y gestos suaves antes de la meditación sentada."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,10 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
 
-  <title>Meditación en movimiento | Zaike Zen</title>
-  <meta name="description" content="Meditación en movimiento para integrar movimiento, respiración y atención antes de la meditación sentada en Zaike Zen.">
-
-  <link rel="canonical" href="https://zaikezen.es/meditacion-movimiento.html">
+  {% include seo.html %}
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -110,7 +109,7 @@ visual_identity: true
 
 {% include site-navigation.html %}
 
-<main>
+<main id="contenido-principal" tabindex="-1">
 
   <section class="hero">
     <div class="hero-content">
@@ -124,7 +123,7 @@ visual_identity: true
   <section class="section automasaje-texto practice-prose">
     <h2>Introducción</h2>
     <div class="pendiente-texto">
-      <p>La meditación en movimiento es una ayuda, un paso previo, para que el practicante pueda salir de sus procesos mentales habituales de forma gradual y abrirse a los procesos mentales que son más propios de la meditación. Junto al automasaje, forma parte de la antesala de la meditación sentada y en quietud.</p>
+      <p>La meditación en movimiento es una ayuda, un paso previo, para que el practicante pueda salir de sus procesos mentales habituales de forma gradual y abrirse a los procesos mentales que son más propios de la meditación. Junto al <a class="context-link" href="automasaje.html">automasaje</a>, forma parte de la antesala de la meditación sentada y en quietud.</p>
       <p>En esta práctica se integran movimiento consciente, respiración natural y atención plena. Cada gesto se realiza con suavidad, sin forzar, manteniendo la postura estable y dejando que la respiración acompañe el movimiento.</p>
       <p>El propósito general es preparar el cuerpo y la mente, soltar tensiones, cultivar presencia y favorecer que la atención encuentre un apoyo corporal claro antes de sentarse a meditar.</p>
     </div>
@@ -239,7 +238,7 @@ visual_identity: true
     <div class="video-placeholder">
       <h2>Práctica completa</h2>
       <p>Realiza ahora la secuencia completa siguiendo el vídeo.</p>
-      <video controls preload="none" poster="assets/images/estabilizacion/movimiento/tarjeta-meditacion-en-movimiento.jpg">
+      <video controls preload="none" aria-label="Vídeo de meditación en movimiento" poster="assets/images/estabilizacion/movimiento/tarjeta-meditacion-en-movimiento.jpg">
         <source src="assets/video/video-meditacion-movimiento.mp4" type="video/mp4">
       </video>
     </div>

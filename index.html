@@ -3,6 +3,8 @@ layout: null
 nav_section: inicio
 nav_current: index.html
 visual_identity: true
+seo_title: "Meditación zen para la vida diaria | Zen Laico"
+seo_description: "Descubre la meditación zen para la vida diaria: una práctica laica de postura, respiración y atención, con orientación para comenzar y profundizar."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -12,9 +14,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% include favicon.html %}
 
-  <title>Meditación sencilla para el día a día | Zaike Zen</title>
-  <meta name="description" content="Aprende meditación de forma sencilla y práctica. Guía clara para empezar en el zen y aplicar la atención plena en la vida diaria." />
-  <link rel="canonical" href="https://zaikezen.es/" />
+  {% include seo.html %}
 
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -418,7 +418,7 @@ visual_identity: true
   </div>
   {% include site-navigation.html %}
 
-  <main>
+  <main id="contenido-principal" tabindex="-1">
     <section class="hero" id="inicio" data-landscape="inicio-amanecer">
       <div class="container hero-grid">
         <div>
@@ -921,6 +921,7 @@ También se puede reconocer la influencia de la línea Zen Rinzai a través del 
     };
 
     document.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(link => {
+      if (link.classList.contains('skip-link')) return;
       link.addEventListener('click', event => {
         const href = link.getAttribute('href') || '';
         const target = href.startsWith('/#') ? href.slice(1) : href;

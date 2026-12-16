@@ -3,6 +3,8 @@ layout: null
 nav_section: estabilizacion
 nav_current: nanso.html
 visual_identity: true
+seo_title: "Meditación con visualización: Nanso | Zen Laico"
+seo_description: "Descubre Nanso, una meditación con visualización que acompaña el recorrido de la atención por el cuerpo mediante una imagen de luz."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,10 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
 
-  <title>Nanso · La imaginación al servicio de la atención | Zaike Zen</title>
-  <meta name="description" content="Práctica de Nanso que utiliza la respiración, la atención y la imaginación para recorrer progresivamente el cuerpo mediante una visualización de luz.">
-
-  <link rel="canonical" href="https://zaikezen.es/nanso.html">
+  {% include seo.html %}
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -261,7 +260,7 @@ visual_identity: true
 
 {% include site-navigation.html %}
 
-<main>
+<main id="contenido-principal" tabindex="-1">
   <section class="hero" aria-labelledby="nanso-titulo">
     <div class="hero-content">
       <h1 id="nanso-titulo">Nanso</h1>
@@ -330,7 +329,7 @@ visual_identity: true
     <h2 id="practica-guiada-titulo">Práctica guiada</h2>
     <div class="audio-block">
       <p>Puedes utilizar este audio para acompañar la práctica de Nanso.</p>
-      <audio controls preload="none">
+      <audio controls preload="none" aria-label="Práctica guiada de Nanso">
         <source src="assets/audio/audio-nanso.mp3" type="audio/mpeg">
         Tu navegador no admite el elemento de audio.
       </audio>
@@ -356,6 +355,9 @@ visual_identity: true
   const closeButton = modalBackdrop ? modalBackdrop.querySelector('[data-modal-close]') : null;
   const pauseButtons = document.querySelectorAll('[data-nanso-pause]');
   let sequencePaused = false;
+  let baseReady = false;
+  let startPromise = null;
+  let updateSequenceMotion = null;
 
   const setVisibleFrame = (stage, index) => {
     const frames = stage.querySelectorAll('.nanso-frame');
@@ -371,6 +373,14 @@ visual_identity: true
     }
 
     const frames = stage.querySelectorAll('.nanso-frame');
+    if (toIndex === 'base') {
+      frames[fromIndex].classList.remove('is-visible');
+      return;
+    }
+    if (fromIndex === 'base') {
+      frames[toIndex].classList.add('is-visible');
+      return;
+    }
     const fromFrame = frames[fromIndex];
     const toFrame = frames[toIndex];
 
@@ -381,7 +391,7 @@ visual_identity: true
   };
 
   const syncExpandedStage = () => {
-    if (sequencePaused) {
+    if (sequencePaused || prefersReducedMotion.matches) {
       freezeExpandedStage();
       return;
     }
@@ -447,11 +457,6 @@ visual_identity: true
     if (!stage || stage.dataset.sequenceStarted === 'true') return;
     stage.dataset.sequenceStarted = 'true';
 
-    if (prefersReducedMotion.matches) {
-      setVisibleFrame(stage, 0);
-      return;
-    }
-
     const steps = [
       { type: 'hold', index: 0, duration: 1500 },
       { type: 'fade', from: 0, to: 1, duration: 1250 },
@@ -468,15 +473,17 @@ visual_identity: true
       { type: 'hold', index: 6, duration: 2000 },
       { type: 'fade', from: 6, to: 7, duration: 1250 },
       { type: 'hold', index: 7, duration: 2000 },
-      { type: 'fade', from: 7, to: 8, duration: 1250 },
-      { type: 'hold', index: 8, duration: 5000 },
-      { type: 'fade', from: 8, to: 0, duration: 1250 }
+      { type: 'fade', from: 7, to: 'base', duration: 1250 },
+      { type: 'hold', index: 'base', duration: 5000 },
+      { type: 'fade', from: 'base', to: 0, duration: 1250 }
     ];
 
     let stepIndex = 0;
     let timer;
     let deadline;
-    let remaining;
+    let remaining = 0;
+    let running = false;
+    let started = false;
 
     const scheduleTick = (delay) => {
       deadline = performance.now() + delay;
@@ -499,27 +506,39 @@ visual_identity: true
       scheduleTick(step.duration);
     };
 
+    updateSequenceMotion = () => {
+      pauseButtons.forEach((control) => {
+        control.hidden = prefersReducedMotion.matches;
+        control.textContent = sequencePaused ? 'Reanudar animación' : 'Pausar animación';
+        control.setAttribute('aria-label', `${control.textContent} de Nanso`);
+      });
+
+      const shouldRun = !sequencePaused && !prefersReducedMotion.matches;
+      if (!shouldRun && running) {
+        window.clearTimeout(timer);
+        remaining = Math.max(0, deadline - performance.now());
+        stages.forEach((item) => item.getAnimations({ subtree: true }).forEach((animation) => animation.pause()));
+        running = false;
+      } else if (shouldRun && !running) {
+        running = true;
+        practiceStage.getAnimations({ subtree: true }).forEach((animation) => animation.play());
+        if (modalBackdrop.classList.contains('is-open')) syncExpandedStage();
+        if (started) {
+          scheduleTick(remaining);
+        } else {
+          started = true;
+          tick();
+        }
+      }
+    };
+
     pauseButtons.forEach((button) => {
-      button.hidden = false;
       button.addEventListener('click', () => {
         sequencePaused = !sequencePaused;
-        if (sequencePaused) {
-          window.clearTimeout(timer);
-          remaining = Math.max(0, deadline - performance.now());
-          stages.forEach((item) => item.getAnimations({ subtree: true }).forEach((animation) => animation.pause()));
-        } else {
-          practiceStage.getAnimations({ subtree: true }).forEach((animation) => animation.play());
-          if (modalBackdrop.classList.contains('is-open')) syncExpandedStage();
-          scheduleTick(remaining);
-        }
-        pauseButtons.forEach((control) => {
-          control.textContent = sequencePaused ? 'Reanudar animación' : 'Pausar animación';
-          control.setAttribute('aria-label', `${control.textContent} de Nanso`);
-        });
+        updateSequenceMotion();
       });
     });
-
-    tick();
+    updateSequenceMotion();
   };
 
   if (!practiceStage || !expandedStage || !modalBackdrop || !openButton || !closeButton) {
@@ -544,25 +563,38 @@ visual_identity: true
       }
     });
 
+    const loadImages = async (selector) => {
+      const images = Array.from(stages).flatMap((stage) => Array.from(stage.querySelectorAll(selector)));
+      images.forEach((image) => {
+        image.loading = 'eager';
+        if (image.dataset.src) image.src = image.dataset.src;
+      });
+      await Promise.all(images.map((image) => image.decode()));
+    };
+
+    const ensureSequenceStarted = () => {
+      if (!baseReady || startPromise) return;
+      startPromise = loadImages('.nanso-frame:not(.is-base)')
+        .then(() => startNansoSequence(practiceStage))
+        .catch((error) => {
+          startPromise = null;
+          console.error('No se pudieron cargar los fotogramas de Nanso.', error);
+        });
+    };
+
+    prefersReducedMotion.addEventListener('change', () => {
+      if (updateSequenceMotion) updateSequenceMotion();
+      if (!prefersReducedMotion.matches) ensureSequenceStarted();
+    });
+
     openButton.disabled = true;
     const prepareSequence = async () => {
-      const loadImages = async (selector) => {
-        const images = Array.from(stages).flatMap((stage) => Array.from(stage.querySelectorAll(selector)));
-        images.forEach((image) => {
-          image.loading = 'eager';
-          if (image.dataset.src) image.src = image.dataset.src;
-        });
-        await Promise.all(images.map((image) => image.decode()));
-      };
-
       try {
         await loadImages('.nanso-base-frame, .nanso-frame.is-base');
         openButton.disabled = false;
-        if (!prefersReducedMotion.matches) {
-          await loadImages('.nanso-frame:not(.is-base)');
-        }
+        baseReady = true;
         expandedStage.dataset.sequenceStarted = 'true';
-        startNansoSequence(practiceStage);
+        if (!prefersReducedMotion.matches) ensureSequenceStarted();
       } catch (error) {
         console.error('No se pudieron cargar los fotogramas de Nanso.', error);
       }

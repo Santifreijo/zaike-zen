@@ -3,6 +3,8 @@ layout: null
 nav_section: estabilizacion
 nav_current: hogenchaku.html
 visual_identity: true
+seo_title: "Relajación para meditar: Hogenchaku | Zen Laico"
+seo_description: "Conoce Hogenchaku, una práctica de relajación para meditar que recorre el cuerpo e integra postura, respiración y atención."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,10 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
 
-  <title>Hogenchaku · Relajarse y soltar | Zaike Zen</title>
-  <meta name="description" content="Práctica de Hogenchaku para relajar progresivamente el cuerpo al comienzo de la meditación sentada, integrando postura, respiración y atención.">
-
-  <link rel="canonical" href="https://zaikezen.es/hogenchaku.html">
+  {% include seo.html %}
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -348,8 +347,8 @@ visual_identity: true
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .hogenchaku-overlay {
-        opacity: 0.7;
+      .hogenchaku-overlay * {
+        animation: none;
       }
     }
   </style>
@@ -359,7 +358,7 @@ visual_identity: true
 
 {% include site-navigation.html %}
 
-<main>
+<main id="contenido-principal" tabindex="-1">
   <section class="hero" aria-labelledby="hogenchaku-titulo">
     <div class="hero-content">
       <h1 id="hogenchaku-titulo">Hogenchaku</h1>
@@ -445,7 +444,7 @@ visual_identity: true
     <h2 id="practica-guiada-titulo">Práctica guiada</h2>
     <div class="audio-block">
       <p>Puedes utilizar este audio para acompañar la práctica de Hogenchaku.</p>
-      <audio controls preload="none">
+      <audio controls preload="none" aria-label="Práctica guiada de Hogenchaku">
         <source src="assets/audio/audio-hogenchaku.mp3" type="audio/mpeg">
         Tu navegador no admite el elemento de audio.
       </audio>
@@ -462,19 +461,24 @@ visual_identity: true
 </footer>
 
 <script>
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const pauseButtons = document.querySelectorAll('[data-hogenchaku-pause]');
-    pauseButtons.forEach((button) => {
-      button.hidden = false;
-      button.addEventListener('click', () => {
-        const paused = document.body.classList.toggle('hogenchaku-animation-paused');
-        pauseButtons.forEach((control) => {
-          control.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
-          control.setAttribute('aria-label', `${control.textContent} de Hogenchaku`);
-        });
+  const hogenchakuReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hogenchakuPauseButtons = document.querySelectorAll('[data-hogenchaku-pause]');
+  const updateHogenchakuControls = () => {
+    hogenchakuPauseButtons.forEach((button) => {
+      button.hidden = hogenchakuReducedMotion.matches;
+    });
+  };
+  hogenchakuPauseButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const paused = document.body.classList.toggle('hogenchaku-animation-paused');
+      hogenchakuPauseButtons.forEach((control) => {
+        control.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+        control.setAttribute('aria-label', `${control.textContent} de Hogenchaku`);
       });
     });
-  }
+  });
+  hogenchakuReducedMotion.addEventListener('change', updateHogenchakuControls);
+  updateHogenchakuControls();
 </script>
 <script src="{{ '/assets/js/practice-modal.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>

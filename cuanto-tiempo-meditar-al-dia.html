@@ -3,6 +3,8 @@ layout: null
 nav_section: empezar
 nav_current: cuanto-tiempo-meditar-al-dia.html
 visual_identity: true
+seo_title: "Cuánto tiempo meditar al día | Zen Laico"
+seo_description: "Descubre cuánto tiempo meditar al día, cómo empezar con pocos minutos y por qué la continuidad importa más que la duración."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,9 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% include favicon.html %}
 
-  <title>Cuánto tiempo meditar al día | Zaike Zen</title>
-  <meta name="description" content="Descubre cuánto tiempo meditar al día si estás empezando. Guía clara sobre duración, frecuencia y evolución de la práctica de la meditación." />
-  <link rel="canonical" href="https://zaikezen.es/cuanto-tiempo-meditar-al-dia.html" />
+  {% include seo.html %}
 
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -157,7 +157,7 @@ visual_identity: true
 <body class="landscape-page practice-landscape tiempo-page">
   {% include site-navigation.html %}
 
-  <main>
+  <main id="contenido-principal" tabindex="-1">
     <section class="hero">
       <div class="container hero-content practice-prose">
         <div class="eyebrow">Práctica diaria</div>

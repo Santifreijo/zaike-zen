@@ -3,6 +3,8 @@ layout: null
 nav_section: estabilizacion
 nav_current: automasaje.html
 visual_identity: true
+seo_title: "Automasaje para meditar | Zen Laico"
+seo_description: "Descubre una práctica de automasaje para meditar, preparar el cuerpo y reunir la atención antes de la meditación sentada."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,10 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
 
-  <title>Automasaje | Zaike Zen</title>
-  <meta name="description" content="Automasaje para preparar el cuerpo y la atención antes de la meditación en Zaike Zen.">
-
-  <link rel="canonical" href="https://zaikezen.es/automasaje.html">
+  {% include seo.html %}
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -139,7 +138,7 @@ visual_identity: true
 
 {% include site-navigation.html %}
 
-<main>
+<main id="contenido-principal" tabindex="-1">
 
   <section class="hero">
     <div class="hero-content">
@@ -155,7 +154,7 @@ visual_identity: true
     <div class="pendiente-texto">
       <p>Es una ayuda para conectar con nuestro propio cuerpo preparándolo para la meditación y, al mismo tiempo, es un objeto de atención para la mente, ofreciéndole una alternativa a su discurso habitual. Cuando realizamos automasaje del cuerpo con nuestras propias manos, armonizamos el movimiento, la sensibilidad y la respiración en un solo foco de atención. Acción y efecto se integran en un mismo contexto dinámico haciendo que la atención quede anclada al ritmo de la respiración. Por supuesto, dista mucho de ser un proceso automático que se aprende y ejercita de forma rutinaria. La acción y el efecto se retroalimentan de tal manera que ajustamos la acción para conseguir el mejor efecto. Esto requiere de atención focalizada y mantenida. Si, además, armonizamos la respiración completamos tres focos de atención en un mismo proceso. Esto nos permite abstraernos del pensamiento discursivo habitual y abrir espacios de silencio en los que las sensaciones corporales evolucionan con su propio lenguaje. De esta forma, conseguimos recogernos en nuestro propio mundo durante un tiempo precioso.</p>
       <p>Paralelamente, los efectos físicos del automasaje contribuyen a que las sensaciones de relajación y distensión sean más perceptibles, llevándonos a un estado de bienestar que somos capaces de evidenciar. Con el entrenamiento, nuestra mente consigue distraerse de sus procesos discriminatorios y se abre a un espacio más simple e íntimo en el que la unión entre mente y cuerpo es más presente.</p>
-      <p>Hay muchas formas de automasaje. La que proponemos aquí es una síntesis orientada a ser practicada en el contexto de la meditación. De esta forma, el automasaje es una ayuda, un paso previo, para que el practicante pueda salir de sus procesos mentales habituales de forma gradual para abrirse a los procesos mentales que son más propios de la meditación. El automasaje y la meditación en movimiento son la antesala de la meditación sentada y en quietud. Son, como antes decía, ayudas de las que nos servimos para vencer las resistencias y preparar tanto el cuerpo como a la mente para la apertura que supone la experiencia de la meditación.</p>
+      <p>Hay muchas formas de automasaje. La que proponemos aquí es una síntesis orientada a ser practicada en el contexto de la meditación. De esta forma, el automasaje es una ayuda, un paso previo, para que el practicante pueda salir de sus procesos mentales habituales de forma gradual para abrirse a los procesos mentales que son más propios de la meditación. El automasaje y la <a class="context-link" href="meditacion-movimiento.html">meditación en movimiento</a> son la antesala de la meditación sentada y en quietud. Son, como antes decía, ayudas de las que nos servimos para vencer las resistencias y preparar tanto el cuerpo como a la mente para la apertura que supone la experiencia de la meditación.</p>
     </div>
   </section>
 
@@ -226,7 +225,7 @@ visual_identity: true
 
   <section class="section">
     <div class="video-placeholder">
-      <video controls preload="none" poster="assets/images/estabilizacion/automasaje/cartel-video-automasaje-sin-sello.png">
+      <video controls preload="none" aria-label="Vídeo de automasaje" poster="assets/images/estabilizacion/automasaje/cartel-video-automasaje-sin-sello.png">
         <source src="assets/video/video_automasaje.mp4" type="video/mp4">
       </video>
     </div>

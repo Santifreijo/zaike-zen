@@ -3,6 +3,8 @@ layout: null
 nav_section: empezar
 nav_current: como-empezar-a-meditar.html
 visual_identity: true
+seo_title: "Cómo empezar a meditar desde cero | Zen Laico"
+seo_description: "Aprende a meditar desde cero: primeros pasos, dificultades habituales y orientación sencilla de meditación para principiantes"
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,11 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {% include favicon.html %}
 
-  <title>Cómo empezar a meditar desde cero | Zaike Zen</title>
-
-  <meta name="description" content="Guía sencilla para empezar a meditar desde cero. Aprende los primeros pasos de la meditación, sus dificultades normales y cómo cultivar la atención en la vida diaria." />
-
-  <link rel="canonical" href="https://zaikezen.es/como-empezar-a-meditar.html" />
+  {% include seo.html %}
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
@@ -300,7 +298,7 @@ visual_identity: true
 <body class="landscape-page como-empezar-page">
   {% include site-navigation.html %}
 
-  <main>
+  <main id="contenido-principal" tabindex="-1">
     <section class="hero">
       <div class="container">
         <div class="eyebrow">Guía para principiantes</div>

@@ -3,6 +3,8 @@ layout: null
 nav_section: estabilizacion
 nav_current: como-estabilizar.html
 visual_identity: true
+seo_title: "Cómo estabilizar la meditación | Zen Laico"
+seo_description: "Explora prácticas para estabilizar la meditación: automasaje, movimiento, relajación, visualización y respiración consciente."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,10 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
 
-  <title>Cómo estabilizar | Zaike Zen</title>
-  <meta name="description" content="Estructura inicial de la fase Estabilizacion en Zaike Zen.">
-
-  <link rel="canonical" href="https://zaikezen.es/como-estabilizar.html">
+  {% include seo.html %}
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -480,7 +479,7 @@ visual_identity: true
 
 {% include site-navigation.html %}
 
-<main>
+<main id="contenido-principal" tabindex="-1">
 
   <section class="hero">
     <div class="hero-content">

@@ -3,6 +3,8 @@ layout: null
 nav_section: profundizacion
 nav_current: naikan.html
 visual_identity: true
+seo_title: "Meditación y autoconocimiento: Naikan | Zen Laico"
+seo_description: "Explora Naikan, una práctica de meditación y autoconocimiento que dirige la atención a las sensaciones sutiles y la mirada interior."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -10,8 +12,9 @@ visual_identity: true
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
-  <title>Naikan · Mirada interior | Zaike Zen</title>
-  <link rel="canonical" href="https://zaikezen.es/naikan.html">
+  {% include seo.html %}
+  <script data-goatcounter="https://zaikezen.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
   <style>
@@ -91,6 +94,30 @@ visual_identity: true
       isolation: isolate;
       color: #f8f6ef;
       text-shadow: 0 1px 2px rgba(2, 7, 17, 0.7);
+    }
+
+    .naikan-heading :is(h1, p)::before,
+    .naikan-reading-column > p::before {
+      content: "";
+      position: absolute;
+      inset: -0.75rem -1rem;
+      z-index: -1;
+      pointer-events: none;
+      background: rgba(2, 7, 17, 0.78);
+    }
+
+    @supports ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
+      .naikan-heading :is(h1, p)::before,
+      .naikan-reading-column > p::before {
+        -webkit-mask-image:
+          linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent),
+          linear-gradient(to bottom, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent),
+          linear-gradient(to bottom, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
+        mask-composite: intersect;
+      }
     }
 
     .naikan-heading h1 {
@@ -216,7 +243,7 @@ visual_identity: true
 </head>
 <body class="landscape-page naikan-page">
   {% include site-navigation.html %}
-  <main>
+  <main id="contenido-principal" tabindex="-1">
     <div class="naikan-reading-column naikan-reading-left">
       <div class="naikan-heading">
         <h1>Naikan</h1>
@@ -225,7 +252,7 @@ visual_identity: true
       <p>Si el practicante ha sido paciente y perseverante, cuando llega a este punto de la práctica puede tener, con el tiempo, una experiencia notable de la meditación. Ya desde la fase principiante, cuando llegamos a esta fase de la práctica podemos percibir que el cuerpo está inmóvil, sus sentidos apenas aportan información y el pensamiento se ha ido aquietando hasta alcanzar un grado evidente de serenidad. Se podría decir que hasta casi resultaría trabajoso pensar porque nuestra mente está serena como un lago sin ondas que refleja la naturaleza o la luna. Este punto es importante porque es la puerta que abre la mente a otra forma de funcionar, por así decirlo. Pero nadie debe precipitarse, a este punto se llega con la práctica de mucho tiempo así que, impacientarse solamente provocará su retraso.</p>
     </div>
     <div class="naikan-reading-column naikan-reading-right">
-      <p>Por el momento, llegar a la fase de Naikan supone cesar las respiraciones de la fase anterior, volver toda nuestra atención al tanden y observar las mínimas sensaciones que provienen de la respiración. Dejamos de contar, dejamos de hacer excavación en el vientre al final de la exhalación y dejamos de imaginar el flujo del aire por nuestro cuerpo. Abrimos solamente la mirada interior a las mínimas sensaciones de nuestro cuerpo y solamente respiramos paz en un entorno de silencio. Cada respiración profundiza nuestra sensación de paz y nos acostumbramos a la presencia del silencio, del silencio mental. Se puede no pensar, aunque sea por poco tiempo, pero se puede. A partir de aquí, todo cobra nuevo sentido.</p>
+      <p>Por el momento, llegar a la fase de Naikan supone cesar las <a class="context-link" href="susokukan-2.html">respiraciones de la fase anterior</a>, volver toda nuestra atención al tanden y observar las mínimas sensaciones que provienen de la respiración. Dejamos de contar, dejamos de hacer excavación en el vientre al final de la exhalación y dejamos de imaginar el flujo del aire por nuestro cuerpo. Abrimos solamente la mirada interior a las mínimas sensaciones de nuestro cuerpo y solamente respiramos paz en un entorno de silencio. Cada respiración profundiza nuestra sensación de paz y nos acostumbramos a la presencia del silencio, del silencio mental. Se puede no pensar, aunque sea por poco tiempo, pero se puede. A partir de aquí, todo cobra nuevo sentido.</p>
 
       <p>Pero esta experiencia es muy sutil y debemos abrirnos a ella poco a poco. Tenemos que preparar antes la sensibilidad para saber percibirla, no es en absoluto evidente al principio. Por tanto, Naikan es el momento de la contemplación interior, también es el momento de introducir un Kôan en el centro de nuestra atención, si así discurre nuestra práctica.</p>
 

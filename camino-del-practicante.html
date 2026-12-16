@@ -3,6 +3,8 @@ layout: null
 nav_section: camino
 nav_current: camino-del-practicante.html
 visual_identity: true
+seo_title: "El camino de la práctica: aprender a meditar | Zen Laico"
+seo_description: "Una lectura simbólica de las Diez Imágenes del Boyero para acompañar el camino de aprender a meditar y volver con atención a la vida cotidiana."
 ---
 <!DOCTYPE html>
 <html lang="es">
@@ -11,10 +13,7 @@ visual_identity: true
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% include favicon.html %}
 
-  <title>El camino de la práctica | Zaike Zen</title>
-  <meta name="description" content="Las Diez Imágenes del Boyero interpretadas desde Zaike Zen como mapa simbólico del camino de la práctica.">
-
-  <link rel="canonical" href="https://zaikezen.es/camino-del-practicante.html">
+  {% include seo.html %}
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -340,7 +339,7 @@ visual_identity: true
 
 {% include site-navigation.html %}
 
-<main>
+<main id="contenido-principal" tabindex="-1">
 
   <section class="hero camino-hero">
     <div class="hero-content">

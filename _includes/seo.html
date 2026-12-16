@@ -1,0 +1,29 @@
+{% assign seo_url = 'https://zaikezen.es/' %}
+{% if page.nav_current != 'index.html' %}{% assign seo_url = seo_url | append: page.nav_current %}{% endif %}
+{% assign seo_image = 'https://zaikezen.es/assets/images/identidad/logotipo-zen-laico-simplificado-sin-rama.png' %}
+<title>{{ page.seo_title | escape }}</title>
+<meta name="description" content="{{ page.seo_description | escape }}">
+<link rel="canonical" href="{{ seo_url | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Zen Laico">
+<meta property="og:title" content="{{ page.seo_title | escape }}">
+<meta property="og:description" content="{{ page.seo_description | escape }}">
+<meta property="og:url" content="{{ seo_url | escape }}">
+<meta property="og:image" content="{{ seo_image | escape }}">
+<meta property="og:image:alt" content="Logotipo de Zen Laico">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {{ page.seo_title | jsonify }},
+  "description": {{ page.seo_description | jsonify }},
+  "url": {{ seo_url | jsonify }},
+  "inLanguage": "es",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Zen Laico",
+    "url": "https://zaikezen.es/"
+  }
+}
+</script>
