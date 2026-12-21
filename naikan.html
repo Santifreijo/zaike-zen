@@ -210,7 +210,18 @@ seo_description: "Explora Naikan, una práctica de meditación y autoconocimient
       font-size: 0.85rem;
       text-align: center;
       text-shadow: 0 1px 2px rgba(2, 7, 17, 0.7);
-      pointer-events: none;
+      z-index: 2;
+      background: rgba(2, 7, 17, 0.68);
+      border: 1px solid rgba(248, 246, 239, 0.45);
+      border-radius: 2rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .naikan-continue:hover,
+    .naikan-continue:focus-visible {
+      background: #102843;
+      text-decoration: underline;
     }
 
     @media (min-width: 1201px) {
@@ -251,14 +262,14 @@ seo_description: "Explora Naikan, una práctica de meditación y autoconocimient
       </div>
       <p>Si el practicante ha sido paciente y perseverante, cuando llega a este punto de la práctica puede tener, con el tiempo, una experiencia notable de la meditación. Ya desde la fase principiante, cuando llegamos a esta fase de la práctica podemos percibir que el cuerpo está inmóvil, sus sentidos apenas aportan información y el pensamiento se ha ido aquietando hasta alcanzar un grado evidente de serenidad. Se podría decir que hasta casi resultaría trabajoso pensar porque nuestra mente está serena como un lago sin ondas que refleja la naturaleza o la luna. Este punto es importante porque es la puerta que abre la mente a otra forma de funcionar, por así decirlo. Pero nadie debe precipitarse, a este punto se llega con la práctica de mucho tiempo así que, impacientarse solamente provocará su retraso.</p>
     </div>
-    <div class="naikan-reading-column naikan-reading-right">
+    <div class="naikan-reading-column naikan-reading-right" id="lectura-naikan">
       <p>Por el momento, llegar a la fase de Naikan supone cesar las <a class="context-link" href="susokukan-2.html">respiraciones de la fase anterior</a>, volver toda nuestra atención al tanden y observar las mínimas sensaciones que provienen de la respiración. Dejamos de contar, dejamos de hacer excavación en el vientre al final de la exhalación y dejamos de imaginar el flujo del aire por nuestro cuerpo. Abrimos solamente la mirada interior a las mínimas sensaciones de nuestro cuerpo y solamente respiramos paz en un entorno de silencio. Cada respiración profundiza nuestra sensación de paz y nos acostumbramos a la presencia del silencio, del silencio mental. Se puede no pensar, aunque sea por poco tiempo, pero se puede. A partir de aquí, todo cobra nuevo sentido.</p>
 
       <p>Pero esta experiencia es muy sutil y debemos abrirnos a ella poco a poco. Tenemos que preparar antes la sensibilidad para saber percibirla, no es en absoluto evidente al principio. Por tanto, Naikan es el momento de la contemplación interior, también es el momento de introducir un Kôan en el centro de nuestra atención, si así discurre nuestra práctica.</p>
 
       <p>Continuaremos en Naikan hasta que la campana nos señale el final de la meditación y conservaremos en nuestro centro esta sensación, este íntimo jardín interior, al que volveremos en la próxima meditación, si cabe con mayor facilidad y profundidad, para cultivar las flores de nuestro corazón.</p>
     </div>
-    <div class="naikan-continue" aria-hidden="true" hidden>↓&nbsp; Continuar leyendo</div>
+    <button type="button" class="naikan-continue" aria-controls="lectura-naikan" hidden><span aria-hidden="true">↓</span>&nbsp; Continuar leyendo</button>
   </main>
   <script>
     (() => {
@@ -289,6 +300,17 @@ seo_description: "Explora Naikan, una práctica de meditación y autoconocimient
         continuation.hidden = lastParagraph.getBoundingClientRect().bottom <= top + height - 48;
         column.classList.add('has-reading-window');
       };
+
+      continuation.addEventListener('click', () => {
+        const top = header.getBoundingClientRect().bottom + 8;
+        const bottom = continuation.getBoundingClientRect().top - 8;
+        const remaining = lastParagraph.getBoundingClientRect().bottom - (bottom - 48);
+        const step = bottom - top - 144;
+        window.scrollBy({
+          top: Math.max(0, Math.min(step, Math.ceil(remaining) + 2)),
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
+      });
 
       const scheduleUpdate = () => {
         if (frame === null) frame = requestAnimationFrame(updateReadingWindow);
