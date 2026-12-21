@@ -67,6 +67,20 @@ seo_description: "Conoce Susokukan 2 y Naikan. Practica la respiración con todo
       .deepening { background-image: url("assets/images/paisajes/fondo-como-profundizar-mobile.webp"); background-attachment: scroll; }
       .deepening-guides { grid-template-columns: 1fr; gap: 1rem; margin: 1rem 0; }
     }
+    .deepening-readings {
+      max-width: 44rem;
+      margin: 2rem auto;
+      padding: clamp(1.25rem, 4vw, 3rem);
+      border-radius: 1.5rem;
+      background: rgba(253, 252, 246, .78);
+      color: #102731;
+      text-align: left;
+    }
+    .deepening-readings h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .deepening-readings h3 { margin: 0; font-size: 1.35rem; }
+    .deepening-readings article { border-top: 1px solid #536c7866; margin-top: 2rem; padding-top: 1.5rem; }
+    .deepening-readings, .deepening-readings article { scroll-margin-top: 9rem; }
+    .deepening-readings article:target h3 { text-decoration: underline; text-underline-offset: .3em; }
   </style>
 </head>
 <body class="landscape-page deepening">
@@ -92,8 +106,32 @@ seo_description: "Conoce Susokukan 2 y Naikan. Practica la respiración con todo
     </div>
     <div class="deepening-links">
       <a href="como-estabilizar.html">Cómo estabilizar</a>
-      <a href="{{ '/#textos' | relative_url }}">Textos para profundizar</a>
+      <a href="#textos">Textos para profundizar</a>
     </div>
+    <section id="textos" class="deepening-readings" aria-labelledby="lecturas-titulo">
+      <h2 id="lecturas-titulo">Textos para profundizar</h2>
+      <p>Los materiales que están detrás de Zaike Zen desarrollan con más amplitud cuestiones como la impermanencia, la vacuidad, la compasión, la no dualidad y la realidad entendida como proceso.</p>
+      <article id="impermanencia-y-realidad" tabindex="-1">
+        <h3>Impermanencia y realidad</h3>
+        <p>La impermanencia no significa que nada exista, sino que nada posee una esencia fija e independiente. Las cosas aparecen, se mantienen durante un tiempo y cambian.</p>
+        <p>Esta comprensión no invita al nihilismo, sino a una manera más sobria y más libre de percibir.</p>
+      </article>
+      <article id="vacuidad-y-no-dualidad" tabindex="-1">
+        <h3>Vacuidad y no dualidad</h3>
+        <p>La vacuidad no es la nada. Es la comprensión de que los fenómenos existen por dependencia mutua. Nada aparece aislado, nada se sostiene por sí mismo.</p>
+        <p>Cuando la mente deja de aferrarse a oposiciones rígidas, empieza a percibir la realidad con menos distorsión.</p>
+      </article>
+      <article id="patrones-y-transformacion" tabindex="-1">
+        <h3>Patrones y transformación</h3>
+        <p>También puede entenderse nuestra experiencia como una red de patrones: procesos que se sostienen durante un tiempo y luego se transforman.</p>
+        <p>Cuando el patrón del ego se vuelve rígido aparece sufrimiento; cuando se vuelve flexible, aparece una relación más lúcida con uno mismo y con el entorno.</p>
+      </article>
+      <article id="compasion-y-accion" tabindex="-1">
+        <h3>Compasión y acción</h3>
+        <p>La comprensión profunda no queda encerrada en la interioridad. Cuando se debilita la ilusión de separación, surge con más naturalidad la compasión.</p>
+        <p>La práctica se vuelve entonces una ética vivida.</p>
+      </article>
+    </section>
   </main>
   <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
 </body>
