@@ -14,6 +14,20 @@ seo_description: "Practica de pie con esta secuencia de Zen Laico. Acompaña los
   {% include favicon.html %}
 
   {% include seo.html %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Meditación en movimiento. Práctica completa",
+    "description": {{ page.seo_description | jsonify }},
+    "thumbnailUrl": "https://zaikezen.es/assets/images/estabilizacion/movimiento/tarjeta-meditacion-en-movimiento.jpg",
+    "contentUrl": "https://zaikezen.es/assets/video/video-meditacion-movimiento.mp4",
+    "uploadDate": "2026-08-09",
+    "duration": "PT5M19S",
+    "inLanguage": "es",
+    "mainEntityOfPage": {{ seo_url | jsonify }}
+  }
+  </script>
   <script data-goatcounter="https://zaikezen.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
