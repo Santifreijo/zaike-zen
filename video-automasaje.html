@@ -1,0 +1,69 @@
+---
+layout: null
+nav_section: estabilizacion
+nav_current: video-automasaje.html
+visual_identity: true
+seo_title: "Vídeo de automasaje para meditar | Zen Laico"
+seo_description: "Descubre una práctica de automasaje para meditar, preparar el cuerpo y reunir la atención antes de la meditación sentada."
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include favicon.html %}
+
+  {% include seo.html %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Vídeo de automasaje",
+    "description": {{ page.seo_description | jsonify }},
+    "thumbnailUrl": "https://zaikezen.es/assets/images/estabilizacion/automasaje/cartel-video-automasaje-sin-sello.png",
+    "contentUrl": "https://zaikezen.es/assets/video/video_automasaje.mp4",
+    "uploadDate": "2026-08-06T18:11:53Z",
+    "duration": "PT2M34S",
+    "inLanguage": "es",
+    "mainEntityOfPage": {{ seo_url | jsonify }}
+  }
+  </script>
+  <script data-goatcounter="https://zaikezen.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practice-landscape.css' | relative_url }}">
+  <style>
+    .watch-page { background: #101f2d; color: #faf6ef; }
+    .watch-page main { margin: auto; width: min(94%, 68rem); padding: 2rem 0; display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .watch-page video { display: block; width: min(100%, 44vh); aspect-ratio: 9/16; margin: auto; object-fit: contain; background: #000; border-radius: .6rem; }
+    .watch-page main :is(h1,p) { color: inherit; text-align: left; }
+    .watch-page main h1 { font-size: clamp(2rem,4vw,3.8rem); line-height: 1.1; margin: .6rem 0 1rem; }
+    .watch-page main a { color: #f3d9a8; text-decoration: underline; text-underline-offset: .25em; }
+    @media (max-width: 760px) {
+      .watch-page main { display: flex; flex-direction: column; padding: 1rem 0; gap: 1rem; }
+      .watch-page video { width: min(94%, 42svh); }
+      .watch-page main div { max-width: 32rem; padding: 0 .75rem; }
+    }
+  </style>
+</head>
+<body class="watch-page">
+  {% include site-navigation.html %}
+  <main id="contenido-principal" tabindex="-1">
+    <video controls playsinline preload="metadata" aria-label="Vídeo de automasaje" poster="assets/images/estabilizacion/automasaje/cartel-video-automasaje-sin-sello.png">
+      <source src="assets/video/video_automasaje.mp4" type="video/mp4">
+      <a href="assets/video/video_automasaje.mp4">Abrir el vídeo</a>
+    </video>
+    <div>
+      <p>2 min 34 s</p>
+      <h1>Vídeo de automasaje</h1>
+      <p>Preparar el cuerpo y la atención para la meditación</p>
+      <p><a href="automasaje.html">Automasaje para meditar</a></p>
+    </div>
+  </main>
+  <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
+</body>
+</html>

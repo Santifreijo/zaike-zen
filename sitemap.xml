@@ -69,4 +69,14 @@
   <url>
     <loc>https://zaikezen.es/como-empezar.html</loc>
   </url>
+  <url>
+    <loc>https://zaikezen.es/video-automasaje.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://zaikezen.es/assets/images/estabilizacion/automasaje/cartel-video-automasaje-sin-sello.png</video:thumbnail_loc>
+      <video:title>Vídeo de automasaje</video:title>
+      <video:description>Descubre una práctica de automasaje para meditar, preparar el cuerpo y reunir la atención antes de la meditación sentada.</video:description>
+      <video:content_loc>https://zaikezen.es/assets/video/video_automasaje.mp4</video:content_loc>
+      <video:duration>154</video:duration>
+    </video:video>
+  </url>
 </urlset>
