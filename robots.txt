@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://zaikezen.es/sitemap.xml
+Sitemap: https://zaikezen.es/sitemap-imagenes.xml
