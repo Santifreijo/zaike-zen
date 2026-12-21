@@ -1,0 +1,89 @@
+---
+layout: null
+nav_section: profundizacion
+nav_current: como-profundizar.html
+visual_identity: true
+seo_title: "Cómo profundizar en la meditación | Zen Laico"
+seo_description: "Conoce Susokukan 2 y Naikan. Practica la respiración con todo el cuerpo y explora la mirada interior en la meditación zen."
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% include favicon.html %}
+
+  {% include seo.html %}
+  <script data-goatcounter="https://zaikezen.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/practices.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/visual-identity.css' | relative_url }}">
+  <style>
+    .deepening {
+      min-height: 100svh;
+      background: #192e39 url("assets/images/paisajes/fondo-como-profundizar-desktop.webp") center / cover fixed;
+    }
+    .deepening main {
+      width: min(91%, 62rem);
+      margin: auto;
+      padding: clamp(2rem, 7vh, 6rem) 0;
+      color: #fffaf0;
+      text-align: center;
+    }
+    .deepening h1, .deepening h2 { font-family: Georgia, serif; line-height: 1.12; margin: 0; }
+    .deepening h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+    .deepening-intro, .deepening-links { background: rgba(8, 24, 35, .81); border-radius: 1rem; padding: 1.5rem; }
+    .deepening-intro p { margin: 1rem auto 0; max-width: 39rem; font-size: 1.1rem; }
+    .deepening-guides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 1.5rem 0; }
+    .deepening-guides a {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: clamp(1.4rem, 3vw, 2.5rem);
+      border-radius: 1rem;
+      background: rgba(255, 252, 244, .96);
+      color: #193442;
+      text-decoration: none;
+    }
+    .deepening-guides a:hover, .deepening-guides a:focus-visible { background: white; outline: 3px solid #e8bc78; }
+    .deepening-guides h2 { font-size: 2.25rem; }
+    .deepening-guides p { margin: 1rem 0 1.5rem; }
+    .deepening-guides span { margin-top: auto; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+    .deepening-links { display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 1rem; padding: 1rem; }
+    .deepening-links a { color: inherit; text-underline-offset: .25em; }
+    @media (max-width: 700px) {
+      .deepening { background-image: url("assets/images/paisajes/fondo-como-profundizar-mobile.webp"); background-attachment: scroll; }
+      .deepening-guides { grid-template-columns: 1fr; gap: 1rem; margin: 1rem 0; }
+    }
+  </style>
+</head>
+<body class="landscape-page deepening">
+  {% include site-navigation.html %}
+  <main id="contenido-principal" tabindex="-1">
+    <div class="deepening-intro">
+      <h1>Cómo profundizar</h1>
+      <p>En Susokukan 2 seguimos la respiración con todo el cuerpo. En Naikan dejamos de contar y atendemos a las sensaciones más sutiles de cada respiración.</p>
+    </div>
+    <div class="deepening-guides">
+      <a href="susokukan-2.html">
+        <h2>Susokukan 2</h2>
+        <p>Respirar con todo el cuerpo. La lámina animada y tres audios guían los recorridos de la respiración entre la tierra, el tanden y el cuerpo.</p>
+        <span>Practicar Susokukan 2 →</span>
+      </a>
+      <a href="naikan.html">
+        <h2>Naikan</h2>
+        <p>Mirada interior. Dejamos atrás las visualizaciones y volvemos la atención al tanden para observar la respiración en silencio.</p>
+        <span>Leer la práctica de Naikan →</span>
+      </a>
+    </div>
+    <div class="deepening-links">
+      <a href="como-estabilizar.html">Cómo estabilizar</a>
+      <a href="{{ '/#textos' | relative_url }}">Textos para profundizar</a>
+    </div>
+  </main>
+  <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
+</body>
+</html>

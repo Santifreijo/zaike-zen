@@ -58,6 +58,9 @@ sections:
   - id: profundizacion
     label: "Cómo profundizar"
     items:
+      - label: "Visión general"
+        href: "/como-profundizar.html"
+        file: "como-profundizar.html"
       - label: "Impermanencia y realidad"
         href: "/#textos"
       - label: "Vacuidad y no dualidad"
