@@ -102,6 +102,21 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       font-weight: 500;
     }
 
+    .movimiento-page :is(#ejercicios, .bloque-tecnica h3) { scroll-margin-top: 9rem; }
+    .movimiento-page .indice-ejercicios {
+      max-width: 46rem;
+      margin: 1.5rem auto 2.5rem;
+      padding: 1rem 1.5rem 1rem 3rem;
+      border-radius: 1rem;
+      background: rgba(253, 252, 246, .8);
+      color: #172f32;
+      text-align: left;
+      columns: 2 17rem;
+      column-gap: 3rem;
+    }
+    .indice-ejercicios li { break-inside: avoid; }
+    .indice-ejercicios a { display: block; color: inherit; padding: .6rem 0; text-underline-offset: .22em; }
+    .indice-ejercicios a:hover, .indice-ejercicios a:focus-visible { text-decoration-thickness: 2px; }
   </style>
 </head>
 
@@ -115,13 +130,14 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
     <div class="hero-content">
       <h1>Meditación en movimiento</h1>
       <p>
-        Integrar movimiento, respiración y atención antes de la meditación sentada.<br><a class="context-link" href="video-meditacion-movimiento.html">Ver la práctica completa en vídeo (5 min 19 s)</a>
+        Diez ejercicios de pie para sentir el apoyo de los pies y acompañar cada movimiento con la respiración antes de sentarte a meditar.<br>
+        <a class="context-link" href="#ejercicios">Elegir un ejercicio</a> · <a class="context-link" href="video-meditacion-movimiento.html">Ver la práctica completa en vídeo (5 min 19 s)</a>
       </p>
     </div>
   </section>
 
   <section class="section automasaje-texto practice-prose">
-    <h2>Introducción</h2>
+    <h2>¿Qué es la meditación en movimiento?</h2>
     <div class="pendiente-texto">
       <p>La meditación en movimiento es una ayuda, un paso previo, para que el practicante pueda salir de sus procesos mentales habituales de forma gradual y abrirse a los procesos mentales que son más propios de la meditación. Junto al <a class="context-link" href="automasaje.html">automasaje</a>, forma parte de la antesala de la meditación sentada y en quietud.</p>
       <p>En esta práctica se integran movimiento consciente, respiración natural y atención plena. Cada gesto se realiza con suavidad, sin forzar, manteniendo la postura estable y dejando que la respiración acompañe el movimiento.</p>
@@ -130,10 +146,24 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
   </section>
 
   <section class="section automasaje-texto practice-prose">
-    <h2>Técnica</h2>
+    <h2 id="ejercicios">10 ejercicios de meditación en movimiento</h2>
+    <nav aria-label="Índice de ejercicios">
+      <ol class="indice-ejercicios">
+        <li><a href="#enraizamiento-y-equilibrio">Enraizamiento y equilibrio</a></li>
+        <li><a href="#giro-de-tronco">Giro de tronco</a></li>
+        <li><a href="#soltar-las-manos">Soltar las manos</a></li>
+        <li><a href="#abrir-y-cerrar-brazos">Abrir y cerrar brazos</a></li>
+        <li><a href="#giro-desde-las-caderas">Giro desde las caderas</a></li>
+        <li><a href="#talones-y-vibracion">Talones y vibración</a></li>
+        <li><a href="#equilibrio-sobre-pierna">Equilibrio sobre pierna</a></li>
+        <li><a href="#cuello-y-respiracion">Cuello y respiración</a></li>
+        <li><a href="#tronco-y-respiracion">Tronco y respiración</a></li>
+        <li><a href="#brazos-y-respiracion">Brazos y respiración</a></li>
+      </ol>
+    </nav>
     <div class="pendiente-texto">
       <div class="bloque-tecnica">
-        <h3>Enraizamiento y equilibrio</h3>
+        <h3 id="enraizamiento-y-equilibrio">Enraizamiento y equilibrio</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-enraizamiento-y-equilibrio-ct63.webp" alt="Cartel de meditación en movimiento: enraizamiento y equilibrio" width="1024" height="1536" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -143,7 +173,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Giro de tronco</h3>
+        <h3 id="giro-de-tronco">Giro de tronco</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-giro-de-tronco-ct63.webp" alt="Cartel de meditación en movimiento: giro de tronco" width="1024" height="1536" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -153,7 +183,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Soltar las manos</h3>
+        <h3 id="soltar-las-manos">Soltar las manos</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-soltar-manos-ct63.webp" alt="Cartel de meditación en movimiento: soltar las manos" width="1024" height="1536" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -163,7 +193,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Abrir y cerrar brazos</h3>
+        <h3 id="abrir-y-cerrar-brazos">Abrir y cerrar brazos</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-abrir-y-cerrar-brazos-ct63.webp" alt="Cartel de meditación en movimiento: abrir y cerrar brazos" width="1024" height="1536" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -173,7 +203,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Giro desde las caderas</h3>
+        <h3 id="giro-desde-las-caderas">Giro desde las caderas</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-giro-desde-caderas-ct63.webp" alt="Cartel de meditación en movimiento: giro desde las caderas" width="1024" height="1536" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -183,7 +213,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Talones y vibración</h3>
+        <h3 id="talones-y-vibracion">Talones y vibración</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-talones-y-vibracion-sin-sello-ct63.webp" alt="Cartel de meditación en movimiento: talones y vibración" width="1023" height="1537" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -193,7 +223,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Equilibrio sobre pierna</h3>
+        <h3 id="equilibrio-sobre-pierna">Equilibrio sobre pierna</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-equilibrio-sobre-pierna-sin-sello-ct63.webp" alt="Cartel de meditación en movimiento: equilibrio sobre pierna" width="1024" height="1535" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -203,7 +233,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Cuello y respiración</h3>
+        <h3 id="cuello-y-respiracion">Cuello y respiración</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-cuello-y-respiracion-sin-sello-ct63.webp" alt="Cartel de meditación en movimiento: cuello y respiración" width="1024" height="1536" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -213,7 +243,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Tronco y respiración</h3>
+        <h3 id="tronco-y-respiracion">Tronco y respiración</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-tronco-y-respiracion-sin-sello-ct63.webp" alt="Cartel de meditación en movimiento: tronco y respiración" width="1024" height="1536" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
@@ -223,7 +253,7 @@ seo_description: "Empieza sintiendo el apoyo de los pies. Sigue las 10 láminas 
       </div>
 
       <div class="bloque-tecnica">
-        <h3>Brazos y respiración</h3>
+        <h3 id="brazos-y-respiracion">Brazos y respiración</h3>
         <figure class="cartel-tecnica">
           <img src="assets/images/estabilizacion/movimiento/cartel-brazos-y-respiracion-sin-sello-ct63.webp" alt="Cartel de meditación en movimiento: brazos y respiración" width="1024" height="1536" loading="lazy" onerror="this.style.visibility='hidden'; this.nextElementSibling.hidden=false; console.error('No se pudo cargar el cartel:', this.currentSrc);">
           <figcaption class="cartel-tecnica-placeholder" hidden><span class="placeholder-symbol" aria-hidden="true"></span><span>Cartel en preparación</span></figcaption>
