@@ -56,8 +56,6 @@ sections:
       - label: "Susokukan 1"
         href: "/susokukan-1.html"
         file: "susokukan-1.html"
-      - label: "Respiraciones básicas (En preparación)"
-        status: "pending"
   - id: profundizacion
     label: "Cómo profundizar"
     items:
