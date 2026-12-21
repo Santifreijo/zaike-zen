@@ -37,18 +37,26 @@ seo_description: "Conoce Susokukan 2 y Naikan. Practica la respiración con todo
     .deepening h1 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
     .deepening-intro, .deepening-links { background: rgba(8, 24, 35, .81); border-radius: 1rem; padding: 1.5rem; }
     .deepening-intro p { margin: 1rem auto 0; max-width: 39rem; font-size: 1.1rem; }
-    .deepening-guides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 1.5rem 0; }
+    .deepening-guides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 46.5rem; margin: 1.5rem auto; }
     .deepening-guides a {
       display: flex;
       flex-direction: column;
-      text-align: left;
-      padding: clamp(1.4rem, 3vw, 2.5rem);
-      border-radius: 1rem;
+      text-align: center;
+      padding: 1.55rem;
+      border-radius: 24px;
       background: rgba(255, 252, 244, .96);
       color: #193442;
       text-decoration: none;
     }
     .deepening-guides a:hover, .deepening-guides a:focus-visible { background: white; outline: 3px solid #e8bc78; }
+    .deepening-guides img {
+      display: block;
+      width: min(100%, 19.375rem);
+      height: auto;
+      object-fit: contain;
+      border-radius: 18px;
+      margin: 0 auto 1.25rem;
+    }
     .deepening-guides h2 { font-size: 2.25rem; }
     .deepening-guides p { margin: 1rem 0 1.5rem; }
     .deepening-guides span { margin-top: auto; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
@@ -69,11 +77,13 @@ seo_description: "Conoce Susokukan 2 y Naikan. Practica la respiración con todo
     </div>
     <div class="deepening-guides">
       <a href="susokukan-2.html">
+        <img src="assets/images/estabilizacion/susokukan/tarjeta-susokukan-ct63.webp" srcset="assets/images/estabilizacion/susokukan/tarjeta-susokukan-ct63-640.webp 640w, assets/images/estabilizacion/susokukan/tarjeta-susokukan-ct63.webp 1086w" sizes="(max-width: 395px) calc(91vw - 3.1rem), 310px" width="1086" height="1448" alt="">
         <h2>Susokukan 2</h2>
         <p>Respirar con todo el cuerpo. La lámina animada y tres audios guían los recorridos de la respiración entre la tierra, el tanden y el cuerpo.</p>
         <span>Practicar Susokukan 2 →</span>
       </a>
       <a href="naikan.html">
+        <img src="assets/images/profundizacion/tarjeta-naikan-ct63.webp" srcset="assets/images/profundizacion/tarjeta-naikan-ct63-640.webp 640w, assets/images/profundizacion/tarjeta-naikan-ct63.webp 1086w" sizes="(max-width: 395px) calc(91vw - 3.1rem), 310px" width="1086" height="1448" alt="">
         <h2>Naikan</h2>
         <p>Mirada interior. Dejamos atrás las visualizaciones y volvemos la atención al tanden para observar la respiración en silencio.</p>
         <span>Leer la práctica de Naikan →</span>
