@@ -71,184 +71,105 @@ seo_description: "Explora Naikan, una práctica de meditación y autoconocimient
     }
 
     .naikan-page main {
-      width: min(96%, 1500px);
-      min-height: calc(100vh - 104px);
+      width: min(91%, 1600px);
       margin: 0 auto;
-      padding: clamp(2rem, 5vh, 4rem) 0 4rem;
+      padding: clamp(1.25rem, 3.5vh, 3rem) 0 2.5rem;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-      column-gap: clamp(1rem, 3vw, 3rem);
-      align-content: start;
-      overflow-x: clip;
+      grid-template-columns: 32% 36% 32%;
+      align-items: start;
+      --top: calc(var(--bar, 104px) + 1.25rem);
     }
-
-    .naikan-heading {
-      grid-column: 1;
-      justify-self: start;
+    .naikan-page .site-header::before { display:none; }
+    .naikan-page::before {
+      top: 68px;
+      --image-width: min(100vw, calc((100vh - 68px) * 1.7768));
     }
-
-    .naikan-heading h1,
-    .naikan-heading p,
-    .naikan-reading-column :is(h2, h3, p, li) {
-      position: relative;
-      isolation: isolate;
-      color: #f8f6ef;
-      text-shadow: 0 1px 2px rgba(2, 7, 17, 0.7);
-    }
-
-    .naikan-heading :is(h1, p)::before,
-    .naikan-reading-column > p::before {
+    .naikan-page::after {
       content: "";
-      position: absolute;
-      inset: -0.75rem -1rem;
+      position: fixed;
+      inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: rgba(2, 7, 17, 0.78);
+      background: linear-gradient(90deg, #030c1c94, #030c1ca3 31%, transparent 42%, transparent 58%, #030c1ca3 69%, #030c1c94);
     }
-
-    @supports ((-webkit-mask-composite: source-in) or (mask-composite: intersect)) {
-      .naikan-heading :is(h1, p)::before,
-      .naikan-reading-column > p::before {
-        -webkit-mask-image:
-          linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent),
-          linear-gradient(to bottom, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
-        -webkit-mask-composite: source-in;
-        mask-image:
-          linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent),
-          linear-gradient(to bottom, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
-        mask-composite: intersect;
-      }
+    .naikan-reading-column {
+      font-size: clamp(1rem, 1.13vw, 1.1rem);
+      line-height: 1.66;
+      text-shadow: 0 1px 3px #010817, 0 0 8px #01081799;
+      min-width: 0;
+      color: #fcfaf5;
     }
-
+    .naikan-reading-column p { margin: 0 0 1.12em; }
     .naikan-heading h1 {
-      margin: 0;
-      font-size: clamp(2.6rem, 4vw, 4.5rem);
       font-weight: 500;
+      margin: 0;
+      font-size: clamp(2.7rem, 4vw, 4.5rem);
       line-height: 1.1;
     }
-
-    .naikan-heading p {
-      margin: 0.65rem 0 0;
-      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
-      line-height: 1.5;
+    .naikan-heading p { font-size: 1.22em; margin: .35em 0 1em; }
+    .naikan-reading-left { grid-column: 1; }
+    .naikan-reading-right { grid-column: 3; }
+    .naikan-links {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+      gap: .3rem;
+      margin-top: 1.6rem;
+      border-top: 1px solid #fff4;
+      padding-top: .8rem;
     }
-
-    .naikan-reading-column {
-      min-width: 0;
-      font-size: 1.05rem;
-      line-height: 1.75;
+    .naikan-links a, .naikan-continue {
+      color: #ffedc9;
+      font: inherit;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: .55em;
     }
-
-    .naikan-reading-left {
-      grid-column: 1;
-    }
-
-    .naikan-reading-right {
-      grid-column: 3;
-      grid-row: 1;
-    }
-
-    @media (max-width: 900px) {
-      .naikan-page::before {
-        background-image: url("{{ '/assets/images/paisajes/fondo-naikan-luna-mobile.webp' | relative_url }}");
-      }
-    }
-
-    @media (max-width: 600px) {
-      .naikan-page {
-        --landscape-height: 72vh;
-      }
-
-      .naikan-page::before {
-        background-size: auto var(--landscape-height);
-        background-position: calc(75vw - 63.9vh) center;
-      }
-
-      .naikan-page .site-header::before {
-        background-image: url("{{ '/assets/images/paisajes/fondo-naikan-luna-mobile.webp' | relative_url }}");
-        background-position: calc(75vw - 63.9vh) calc((100vh - var(--landscape-height)) / 2);
-        -webkit-mask-image: radial-gradient(circle 6.84vh at 75vw 22.18vh, #000 62%, transparent);
-        mask-image: radial-gradient(circle 6.84vh at 75vw 22.18vh, #000 62%, transparent);
-      }
-
-      .naikan-page .naikan-reading-column {
-        width: min(100%, max(12rem, 56vw));
-      }
-    }
-
-    @media (min-width: 1201px) and (min-height: 900px) {
-      .naikan-page.asymmetric-reading main::after {
-        content: "";
-        grid-column: 1 / -1;
-        height: 100vh;
-      }
-
-      .asymmetric-reading .naikan-reading-left {
-        position: sticky;
-        top: calc(104px + clamp(2rem, 5vh, 4rem));
-        align-self: start;
-      }
-
-      .asymmetric-reading .naikan-reading-right.has-reading-window {
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 48px, #000 calc(100% - 48px), transparent);
-        -webkit-mask-size: 100% var(--reading-window-height);
-        mask-size: 100% var(--reading-window-height);
-        -webkit-mask-position: 0 var(--reading-window-offset);
-        mask-position: 0 var(--reading-window-offset);
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-      }
-    }
-
+    .naikan-links a:hover,.naikan-continue:hover { text-decoration: underline; text-underline-offset: .26em; }
     .naikan-continue {
       position: fixed;
-      top: var(--continue-top);
-      left: var(--continue-left);
-      width: var(--continue-width);
-      color: #f8f6ef;
-      font-size: 0.85rem;
-      text-align: center;
-      text-shadow: 0 1px 2px rgba(2, 7, 17, 0.7);
-      z-index: 2;
-      background: rgba(2, 7, 17, 0.68);
-      border: 1px solid rgba(248, 246, 239, 0.45);
-      border-radius: 2rem;
-      min-height: 44px;
+      bottom: 10px;
+      right: max(4.5%, (100% - 1600px)/2);
+      width: min(29.12%, 512px);
+      background: transparent;
+      justify-content: center;
+      border: 0;
+      padding: 1.5rem 0 .45rem;
+      font-size: .94rem;
       cursor: pointer;
     }
-
-    .naikan-continue:hover,
-    .naikan-continue:focus-visible {
-      background: #102843;
-      text-decoration: underline;
-    }
-
-    @media (min-width: 1201px) {
-      .naikan-page:not(.asymmetric-reading) .site-nav__desktop {
-        min-width: 0;
-        flex-wrap: wrap;
+    .naikan-continue[hidden] { display: none; }
+    @media(min-width: 0px) {
+      .naikan-reading-left, .naikan-reading-right {position: sticky;
+        mask-image: linear-gradient(to bottom,transparent var(--upper,-40px),#000 calc(var(--upper,-40px) + 22px),#000 calc(var(--lower,120vh) - 40px),transparent var(--lower,120vh));
       }
+      .naikan-reading-left {top: calc(var(--top) - var(--lead,0px));}
+      .naikan-reading-right {top: var(--top);}
+      .naikan-page main {grid-template-rows: max-content var(--lead,0px);}
+      .naikan-page main::after {content:"";grid-row:2;}
     }
-
-    .naikan-page:not(.asymmetric-reading) .site-header {
-      position: relative;
+    @media(max-width: 960px) {
+      .naikan-page main {width:95%; grid-template-columns:33.5% 33% 33.5%; padding-top:1.25rem;}
+      .naikan-page .site-nav__container {min-height:64px; padding: .2rem 0;}
+      .naikan-page .site-nav__brand img {width:min(190px,55vw)}
+      .naikan-page::before {
+        top: 60px;
+        background-size: min(120vw, 155vh) auto;
+        mask-image: linear-gradient(transparent,black 10%,black 90%,transparent);
+      }
+      .naikan-page::after {
+        background:linear-gradient(90deg,#030c1cbd,#030c1cb0 30%,transparent 40%,transparent 60%,#030c1cb0 70%,#030c1cbd);
+      }
+      .naikan-reading-column {font-size:clamp(.875rem,2.88vw,1rem); line-height:1.55;hyphens:auto;overflow-wrap:anywhere;}
+      .naikan-heading h1 {font-size:clamp(1.7rem,6.6vw,2.7rem);}
+      .naikan-heading p {font-size:1.04em;}
+      .naikan-continue {font-size:.875rem;right:2.5%;width:31.825%;bottom:0;padding:1rem 0 .75rem;}
+      .naikan-links a {gap:.22em;line-height:1.4;padding:.45rem 0;}
     }
-
-    .naikan-page:not(.asymmetric-reading) main {
-      width: min(90%, 40rem);
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .naikan-page:not(.asymmetric-reading) .naikan-heading {
-      grid-column: 1;
-      margin-bottom: min(48vh, 22rem);
-    }
-
-    .naikan-page:not(.asymmetric-reading) .naikan-reading-left,
-    .naikan-page:not(.asymmetric-reading) .naikan-reading-right {
-      grid-column: 1;
-      grid-row: auto;
+    @media (max-width: 960px) and (min-aspect-ratio: 1/1) {
+      .naikan-page::before {background-size:contain;}
     }
   </style>
 </head>
@@ -268,85 +189,47 @@ seo_description: "Explora Naikan, una práctica de meditación y autoconocimient
       <p>Pero esta experiencia es muy sutil y debemos abrirnos a ella poco a poco. Tenemos que preparar antes la sensibilidad para saber percibirla, no es en absoluto evidente al principio. Por tanto, Naikan es el momento de la contemplación interior, también es el momento de introducir un Kôan en el centro de nuestra atención, si así discurre nuestra práctica.</p>
 
       <p>Continuaremos en Naikan hasta que la campana nos señale el final de la meditación y conservaremos en nuestro centro esta sensación, este íntimo jardín interior, al que volveremos en la próxima meditación, si cabe con mayor facilidad y profundidad, para cultivar las flores de nuestro corazón.</p>
+      <nav class="naikan-links" aria-label="Seguir la práctica">
+        <a href="como-profundizar.html"><span aria-hidden="true">←</span> Volver a Cómo profundizar</a>
+        <a href="como-profundizar.html#textos">Textos para profundizar <span aria-hidden="true">→</span></a>
+      </nav>
     </div>
     <button type="button" class="naikan-continue" aria-controls="lectura-naikan" hidden><span aria-hidden="true">↓</span>&nbsp; Continuar leyendo</button>
   </main>
   <script>
     (() => {
-      const column = document.querySelector('.naikan-reading-right');
-      const lastParagraph = column.querySelector('p:last-child');
-      const continuation = document.querySelector('.naikan-continue');
-      const left = document.querySelector('.naikan-reading-left');
+      const main = document.querySelector('main');
+      const left = main.querySelector('.naikan-reading-left');
+      const right = main.querySelector('.naikan-reading-right');
       const header = document.querySelector('.site-header');
-      const body = document.body;
-      const desktop = window.matchMedia('(min-width: 1201px) and (min-height: 900px)');
-      let frame = null;
-
-      const updateReadingWindow = () => {
-        frame = null;
-        if (!body.classList.contains('asymmetric-reading')) {
-          column.classList.remove('has-reading-window');
-          continuation.hidden = true;
-          return;
+      const next = main.querySelector('.naikan-continue');
+      const desktop = matchMedia('(min-width: 0px)');
+      function showButton() {
+        next.hidden = !desktop.matches || right.getBoundingClientRect().bottom <= innerHeight - 4;
+        if (!desktop.matches) return;
+        const top = header.getBoundingClientRect().bottom - 10;
+        const limit = next.hidden ? innerHeight + 44 : next.getBoundingClientRect().top + 12;
+        for (const column of [left,right]) {
+          const y = column.getBoundingClientRect().top;
+          column.style.setProperty('--upper', (top-y)+'px');
+          column.style.setProperty('--lower', ((column === right ? limit : innerHeight + 44)-y)+'px');
         }
-        const top = header.getBoundingClientRect().bottom + 8;
-        const height = Math.min(600, window.innerHeight - top - 24);
-        const rect = column.getBoundingClientRect();
-        column.style.setProperty('--reading-window-offset', `${top - rect.top}px`);
-        column.style.setProperty('--reading-window-height', `${height}px`);
-        continuation.style.setProperty('--continue-top', `${top + height + 8}px`);
-        continuation.style.setProperty('--continue-left', `${rect.left}px`);
-        continuation.style.setProperty('--continue-width', `${rect.width}px`);
-        continuation.hidden = lastParagraph.getBoundingClientRect().bottom <= top + height - 48;
-        column.classList.add('has-reading-window');
-      };
-
-      continuation.addEventListener('click', () => {
-        const top = header.getBoundingClientRect().bottom + 8;
-        const bottom = continuation.getBoundingClientRect().top - 8;
-        const remaining = lastParagraph.getBoundingClientRect().bottom - (bottom - 48);
-        const step = bottom - top - 144;
-        window.scrollBy({
-          top: Math.max(0, Math.min(step, Math.ceil(remaining) + 2)),
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-        });
-      });
-
-      const scheduleUpdate = () => {
-        if (frame === null) frame = requestAnimationFrame(updateReadingWindow);
-      };
-
-      const configureLayout = () => {
-        if (window.matchMedia('(max-width: 600px)').matches) {
-          body.style.removeProperty('--landscape-height');
-          body.style.removeProperty('--moon-radius');
-          body.style.removeProperty('--moon-offset');
-        } else {
-          const landscapeHeight = Math.min(window.innerHeight, document.documentElement.clientWidth * 941 / 1672);
-          body.style.setProperty('--landscape-height', `${landscapeHeight}px`);
-          body.style.setProperty('--moon-radius', `${landscapeHeight * 0.095}px`);
-          body.style.setProperty('--moon-offset', `${landscapeHeight * 0.1137}px`);
-        }
-        body.classList.toggle('asymmetric-reading', desktop.matches);
-        if (desktop.matches && (header.offsetHeight > 104 ||
-            left.offsetHeight + parseFloat(getComputedStyle(left).top) > window.innerHeight - 24)) {
-          body.classList.remove('asymmetric-reading');
-        }
-        updateReadingWindow();
-      };
-
-      window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', configureLayout);
-      if ('ResizeObserver' in window) {
-        new ResizeObserver(() => {
-          if (body.classList.contains('asymmetric-reading') &&
-              (header.offsetHeight > 104 || left.offsetHeight + parseFloat(getComputedStyle(left).top) > window.innerHeight - 24)) {
-            body.classList.remove('asymmetric-reading');
-            updateReadingWindow();
-          }
-        }).observe(left);
       }
-      configureLayout();
+      function layout() {
+        main.style.setProperty('--bar', header.offsetHeight + 'px');
+        const lead = Math.max(0, Math.ceil(left.offsetHeight + header.offsetHeight + 48 - innerHeight));
+        main.style.setProperty('--lead', lead + 'px');
+        showButton();
+      }
+      next.addEventListener('click', () => {
+        window.scrollBy({top: Math.max(100, innerHeight - header.offsetHeight - 165),
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      });
+      addEventListener('resize', layout);
+      addEventListener('scroll', showButton, {passive:true});
+      const observer = new ResizeObserver(layout);
+      [header, left, right].forEach(el => observer.observe(el));
+      layout();
     })();
   </script>
   <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
